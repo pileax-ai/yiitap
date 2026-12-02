@@ -7,7 +7,7 @@
       trigger="manual"
       class="o-encrypted-block-toolbar"
       tippy-class="o-find-menu-popover"
-      :offset="[0, 46]"
+      :offset="offset"
       :show-arrow="false"
       @update:show="onShow"
     >
@@ -119,22 +119,32 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeMount, onMounted, ref } from 'vue'
+import {
+  computed,
+  onActivated,
+  onBeforeUnmount,
+  onDeactivated,
+  onMounted,
+  type PropType,
+  ref,
+} from 'vue'
 import { Editor } from '@tiptap/core'
 import type { FindAndReplaceStorage } from '@tiptap/extension-find-and-replace'
 
 import { OCommandBtn, OInput, OPopover } from '../index'
 import { useI18n } from '../../hooks'
-import { convertShortcut, isExtensionInstalled } from '../../utils'
+import { convertShortcut } from '../../utils'
 
 const props = defineProps({
   editor: {
     type: Editor,
     required: true,
   },
-  enabled: {
-    type: Boolean,
-    default: false,
+  offset: {
+    type: Object as PropType<[number, number]>,
+    default: function () {
+      return [0, 0] as [number, number]
+    },
   },
 })
 const { tr } = useI18n()
@@ -147,10 +157,7 @@ const caseSensitive = ref(false)
 const wholeWord = ref(false)
 const useRegex = ref(false)
 const findAndReplace = ref<FindAndReplaceStorage>(createFindAndReplaceState())
-
-const enabled = computed(() => {
-  return isExtensionInstalled(props.editor, 'findAndReplace')
-})
+let attached
 
 const resultCount = computed(() => {
   const { results, currentIndex } = findAndReplace.value
@@ -247,23 +254,28 @@ function showMenu(value: boolean) {
   }
 }
 
+function isEditorActive() {
+  const dom = props.editor.view.dom
+  return dom.isConnected && dom.offsetParent !== null
+}
+
 const onKeyDown = (e: KeyboardEvent) => {
   const isCmdOrCtrl = e.metaKey || e.ctrlKey
 
   if (isCmdOrCtrl && e.key.toLowerCase() === 'f') {
     e.preventDefault()
     e.stopPropagation()
+    e.stopImmediatePropagation()
     showMenu(true)
   }
 
-  if (e.key.toLowerCase() === 'escape') {
-    e.stopPropagation()
+  if (e.key.toLowerCase() === 'escape' && isEditorActive()) {
+    e.stopImmediatePropagation()
     showMenu(false)
   }
 }
 
 function onShow(value: boolean) {
-  console.log('show', value)
   if (value) {
     props.editor.view.dom.classList.add('is-searching')
   } else {
@@ -271,15 +283,24 @@ function onShow(value: boolean) {
   }
 }
 
-onMounted(() => {
+function attach() {
+  if (attached) return
+  attached = true
   props.editor.on('transaction', updateFindAndReplace)
   document.addEventListener('keydown', onKeyDown)
-})
+}
 
-onBeforeMount(() => {
+function detach() {
+  if (!attached) return
+  attached = false
   props.editor.off('transaction', updateFindAndReplace)
   document.removeEventListener('keydown', onKeyDown)
-})
+}
+
+onMounted(attach)
+onBeforeUnmount(detach)
+onActivated(attach)
+onDeactivated(detach)
 </script>
 
 <style lang="scss">

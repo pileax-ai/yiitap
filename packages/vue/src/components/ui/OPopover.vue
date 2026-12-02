@@ -16,7 +16,16 @@
 /**
  * tippy: https://atomiks.github.io/tippyjs/v6/all-props/
  */
-import { onMounted, onUnmounted, ref, watch, type PropType } from 'vue'
+import {
+  onMounted,
+  onUnmounted,
+  ref,
+  watch,
+  type PropType,
+  onBeforeUnmount,
+  onActivated,
+  onDeactivated,
+} from 'vue'
 import tippy from 'tippy.js'
 import type { Instance, Props, Placement } from 'tippy.js'
 import 'tippy.js/animations/scale.css'
@@ -145,7 +154,7 @@ function initTippy() {
 }
 
 function resetTippy() {
-  instance.value.setProps({
+  instance.value?.setProps({
     theme: theme.value,
   })
 }
@@ -162,10 +171,18 @@ onMounted(() => {
   initTippy()
 })
 
-onUnmounted(() => {
-  if (instance.value) {
-    instance.value.destroy()
-  }
+onBeforeUnmount(() => {
+  instance.value?.destroy()
+  instance.value = undefined
+})
+
+onActivated(() => {
+  if (!instance.value && triggerRef.value) initTippy()
+})
+
+onDeactivated(() => {
+  instance.value?.destroy()
+  instance.value = undefined
 })
 </script>
 
