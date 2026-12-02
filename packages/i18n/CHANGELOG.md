@@ -1,5 +1,11 @@
 # @yiitap/i18n
 
+## 0.21.1
+
+### Patch Changes
+
+- 2163aae: add slash menu for database block
+
 ## 0.21.0
 
 ### Minor Changes

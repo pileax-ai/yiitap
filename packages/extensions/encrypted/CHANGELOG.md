@@ -1,5 +1,11 @@
 # @yiitap/extension-encrypted
 
+## 0.21.1
+
+### Patch Changes
+
+- @yiitap/core@0.21.1
+
 ## 0.21.0
 
 ### Minor Changes

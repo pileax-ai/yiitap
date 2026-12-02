@@ -1,5 +1,43 @@
 # @yiitap/vue
 
+## 0.21.1
+
+### Patch Changes
+
+- d969acd: fixed detach events in find menu
+- 7e91c4d: emit event when clicking toc item
+- 2163aae: add slash menu for database block
+- Updated dependencies [d969acd]
+- Updated dependencies [7e91c4d]
+- Updated dependencies [2163aae]
+  - @yiitap/vue@0.21.1
+  - @yiitap/i18n@0.21.1
+  - @yiitap/core@0.21.1
+  - @yiitap/extension-ai-block@0.21.1
+  - @yiitap/extension-blockquote@0.21.1
+  - @yiitap/extension-callout@0.21.1
+  - @yiitap/extension-char-command@0.21.1
+  - @yiitap/extension-collapsible-heading@0.21.1
+  - @yiitap/extension-color-highlighter@0.21.1
+  - @yiitap/extension-content-guard@0.21.1
+  - @yiitap/extension-database@0.21.1
+  - @yiitap/extension-embed@0.21.1
+  - @yiitap/extension-encrypted@0.21.1
+  - @yiitap/extension-image@0.21.1
+  - @yiitap/extension-inline-placeholder@0.21.1
+  - @yiitap/extension-model-viewer@0.21.1
+  - @yiitap/extension-multi-column@0.21.1
+  - @yiitap/extension-placeholder@0.21.1
+  - @yiitap/extension-selection-decoration@0.21.1
+  - @yiitap/extension-shortcut@0.21.1
+  - @yiitap/extension-table@0.21.1
+  - @yiitap/extension-table-wrapper@0.21.1
+  - @yiitap/extension-task-item@0.21.1
+  - @yiitap/extension-toggle-block@0.21.1
+  - @yiitap/extension-upload-manager@0.21.1
+  - @yiitap/extension-video@0.21.1
+  - @yiitap/util-emoji@0.21.1
+
 ## 0.21.0
 
 ### Minor Changes
