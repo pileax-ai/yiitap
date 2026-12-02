@@ -51,6 +51,7 @@ export default {
     center: 'Выровнять по центру',
     code: 'Код',
     codeBlock: 'Кодовый блок',
+    database: 'База данных',
     default: 'По умолчанию',
     defaultColor: 'Цвет по умолчанию',
     defaultFont: 'Шрифт по умолчанию',
@@ -173,6 +174,10 @@ export default {
     content: 'Содержание',
     copy: 'Копировать',
     cut: 'Резать',
+    database: {
+      blockAdd: 'Добавить блок базы данных',
+      blockEmpty: 'Пустой блок базы данных',
+    },
     download: 'Скачать',
     edit: 'Редактировать',
     embed: 'Встроить',

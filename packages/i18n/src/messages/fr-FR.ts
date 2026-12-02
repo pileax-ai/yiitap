@@ -51,6 +51,7 @@ export default {
     center: 'Aligner au centre',
     code: 'Code',
     codeBlock: 'Bloc de code',
+    database: 'Base de données',
     default: 'Défaut',
     defaultColor: 'Couleur par défaut',
     defaultFont: 'Police par défaut',
@@ -173,6 +174,10 @@ export default {
     content: 'Contenu',
     copy: 'Copie',
     cut: 'Couper',
+    database: {
+      blockAdd: 'Ajouter un bloc de base de données',
+      blockEmpty: 'bloc de base de données vide',
+    },
     download: 'Télécharger',
     edit: 'Modifier',
     embed: 'Intégrer',

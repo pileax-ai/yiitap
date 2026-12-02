@@ -51,6 +51,7 @@ export default {
     center: 'Rata tengah',
     code: 'Kode',
     codeBlock: 'Blok Kode',
+    database: 'Basis data',
     default: 'Bawaan',
     defaultColor: 'Warna Bawaan',
     defaultFont: 'Font Bawaan',
@@ -173,6 +174,10 @@ export default {
     content: 'Isi',
     copy: 'Copy',
     cut: 'Memotong',
+    database: {
+      blockAdd: 'Tambahkan blok basis data',
+      blockEmpty: 'Blok basis data kosong',
+    },
     download: 'Unduh',
     edit: 'Sunting',
     embed: 'Menanamkan',

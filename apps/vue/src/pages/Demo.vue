@@ -180,6 +180,7 @@ import useAi from '@/hooks/useAi'
 import VersionBadge from '../components/VersionBadge.vue'
 import 'katex/dist/katex.min.css'
 import { menuOptions } from '@/constants/menu'
+import { ODatabaseBlock } from '@/editor/extensions'
 
 const emit = defineEmits(['mode'])
 
@@ -227,6 +228,7 @@ const editorOptions = computed(() => {
       },
     }),
     OAiBlock.configure(aiOptions.value),
+    ODatabaseBlock,
     OEncryptionKit.configure({
       OEncryptionMeta: true,
       OEncryptedBlock: true,

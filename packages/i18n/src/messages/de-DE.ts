@@ -51,6 +51,7 @@ export default {
     center: 'Mittig ausrichten',
     code: 'Code',
     codeBlock: 'Codeblock',
+    database: 'Datenbank',
     default: 'Standard',
     defaultColor: 'Standardfarbe',
     defaultFont: 'Standardschriftart',
@@ -173,6 +174,10 @@ export default {
     content: 'Inhalt',
     copy: 'Kopie',
     cut: 'Schneiden',
+    database: {
+      blockAdd: 'Füge einen Datenbankblock hinzu',
+      blockEmpty: 'Leerer Datenbankblock',
+    },
     download: 'Herunterladen',
     edit: 'Bearbeiten',
     embed: 'Einbetten',

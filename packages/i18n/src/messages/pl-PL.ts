@@ -51,6 +51,7 @@ export default {
     center: 'Wyśrodkuj',
     code: 'Kod',
     codeBlock: 'Blok kodu',
+    database: 'Baza danych',
     default: 'Domyślny',
     defaultColor: 'Domyślny kolor',
     defaultFont: 'Domyślna czcionka',
@@ -173,6 +174,10 @@ export default {
     content: 'Treść',
     copy: 'Kopia',
     cut: 'Cięcie',
+    database: {
+      blockAdd: 'Dodaj blok bazy danych',
+      blockEmpty: 'Pusty blok bazy danych',
+    },
     download: 'Pobierać',
     edit: 'Redagować',
     embed: 'Osadzać',

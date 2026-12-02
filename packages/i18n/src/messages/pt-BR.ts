@@ -51,6 +51,7 @@ export default {
     center: 'Alinhamento central',
     code: 'Código',
     codeBlock: 'Bloco de código',
+    database: 'Banco de dados',
     default: 'Padrão',
     defaultColor: 'Cor padrão',
     defaultFont: 'Fonte padrão',
@@ -173,6 +174,10 @@ export default {
     content: 'Contente',
     copy: 'Cópia',
     cut: 'Corte',
+    database: {
+      blockAdd: 'Adicionar um bloco de banco de dados',
+      blockEmpty: 'Bloco de banco de dados vazio',
+    },
     download: 'Download',
     edit: 'Editar',
     embed: 'Incorporar',
