@@ -106,6 +106,7 @@ const emit = defineEmits<{
    * Emit when content scrolling
    */
   (e: 'docScroll', event: Event): void
+  (e: 'headingClick', heading: Indexable): void
 }>()
 
 const { tr } = useI18n()
@@ -191,6 +192,8 @@ function onClick(heading: Indexable) {
   if (element) {
     element.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
+
+  emit('headingClick', heading)
 }
 
 watch(

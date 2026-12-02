@@ -132,6 +132,7 @@
               :editor="yiiEditor?.editor"
               :max-level="3"
               @doc-scroll="onDocScroll"
+              @heading-click="onHeadingClick"
             />
           </div>
         </aside>
@@ -493,6 +494,10 @@ function onScroll(event: Event) {
 function onDocScroll(event: Event) {
   // If docScroll event not emitted, use tocRef.value?.onScroll(event) to update toc progress when scrolling.
   // console.debug('docScroll', event)
+}
+
+function onHeadingClick(heading: Indexable) {
+  console.log('heading click', heading)
 }
 
 watch(locale, (newValue) => {
