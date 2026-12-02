@@ -132,9 +132,15 @@ importers:
       '@tiptap/starter-kit':
         specifier: ^3.32.0
         version: 3.32.0
+      '@tiptap/vue-3':
+        specifier: ^3.32.0
+        version: 3.32.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0)(vue@3.5.44(typescript@5.9.3))
       '@yiitap/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@yiitap/extension-database':
+        specifier: workspace:*
+        version: link:../../packages/extensions/database
       '@yiitap/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -700,6 +706,9 @@ importers:
       '@yiitap/extension-content-guard':
         specifier: workspace:*
         version: link:../extensions/content-guard
+      '@yiitap/extension-database':
+        specifier: workspace:*
+        version: link:../extensions/database
       '@yiitap/extension-embed':
         specifier: workspace:*
         version: link:../extensions/embed
@@ -920,6 +929,9 @@ importers:
       '@yiitap/extension-content-guard':
         specifier: workspace:*
         version: link:../extensions/content-guard
+      '@yiitap/extension-database':
+        specifier: workspace:*
+        version: link:../extensions/database
       '@yiitap/extension-embed':
         specifier: workspace:*
         version: link:../extensions/embed

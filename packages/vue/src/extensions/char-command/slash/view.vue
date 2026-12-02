@@ -213,7 +213,6 @@ export default {
   }
 
   .item {
-    //display: block;
     min-height: 40px !important;
     text-align: left;
     background: transparent;

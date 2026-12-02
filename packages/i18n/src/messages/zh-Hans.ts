@@ -51,6 +51,7 @@ export default {
     center: '居中对齐',
     code: '代码',
     codeBlock: '代码块',
+    database: '数据库',
     default: '默认',
     defaultColor: '默认颜色',
     defaultFont: '默认字体',
@@ -173,6 +174,10 @@ export default {
     content: '内容',
     copy: '复制',
     cut: '剪切',
+    database: {
+      blockAdd: '添加数据库块',
+      blockEmpty: '空数据库块',
+    },
     download: '下载',
     edit: '编辑',
     embed: '嵌入',

@@ -51,6 +51,7 @@ export default {
     center: 'Căn giữa',
     code: 'Mã số',
     codeBlock: 'Khối mã',
+    database: 'Cơ sở dữ liệu',
     default: 'Mặc định',
     defaultColor: 'Màu mặc định',
     defaultFont: 'Phông chữ mặc định',
@@ -173,6 +174,10 @@ export default {
     content: 'Nội dung',
     copy: 'Sao chép',
     cut: 'Cắt',
+    database: {
+      blockAdd: 'Thêm khối cơ sở dữ liệu',
+      blockEmpty: 'Khối cơ sở dữ liệu trống',
+    },
     download: 'Tải xuống',
     edit: 'Biên tập',
     embed: 'Nhúng',

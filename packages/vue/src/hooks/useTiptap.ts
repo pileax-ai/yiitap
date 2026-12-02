@@ -85,6 +85,9 @@ export default function () {
       case 'content':
         commands.insertContent(options.content)
         break
+      case 'databaseBlock':
+        focus.insertDatabaseBlock({}).run()
+        break
       case 'deleteSelected':
         commands.deleteSelected()
         break

@@ -51,6 +51,7 @@ export default {
     center: '居中對齊',
     code: '代碼',
     codeBlock: '代碼塊',
+    database: '資料庫',
     default: '預設',
     defaultColor: '默認顏色',
     defaultFont: '默認字體',
@@ -173,6 +174,10 @@ export default {
     content: '內容',
     copy: '複製',
     cut: '剪切',
+    database: {
+      blockAdd: '新增資料庫區塊',
+      blockEmpty: '空資料庫區塊',
+    },
     download: '下載',
     edit: '編輯',
     embed: '嵌入',

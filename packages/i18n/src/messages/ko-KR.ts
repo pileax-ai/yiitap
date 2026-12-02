@@ -51,6 +51,7 @@ export default {
     center: '중앙 정렬',
     code: '암호',
     codeBlock: '코드 블록',
+    database: '데이터 베이스',
     default: '기본',
     defaultColor: '기본 색상',
     defaultFont: '기본 글꼴',
@@ -173,6 +174,10 @@ export default {
     content: '콘텐츠',
     copy: '복사',
     cut: '자르다',
+    database: {
+      blockAdd: '데이터베이스 블록을 추가합니다',
+      blockEmpty: '빈 데이터베이스 블록',
+    },
     download: '다운로드',
     edit: '편집하다',
     embed: '포함시키다',

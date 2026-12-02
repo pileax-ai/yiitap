@@ -63,6 +63,7 @@
     "@yiitap/extension-collapsible-heading": "workspace:*",
     "@yiitap/extension-color-highlighter": "workspace:*",
     "@yiitap/extension-content-guard": "workspace:*",
+    "@yiitap/extension-database": "workspace:*",
     "@yiitap/extension-embed": "workspace:*",
     "@yiitap/extension-encrypted": "workspace:*",
     "@yiitap/extension-image": "workspace:*",

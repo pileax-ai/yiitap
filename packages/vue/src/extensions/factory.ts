@@ -34,6 +34,7 @@ import type {
   AiBlockOptions,
   AudioOptions,
   CalloutOptions,
+  DatabaseBlockOptions,
   EncryptedBlockOptions,
   EncryptionMetaOptions,
   OBlockquoteOptions,
@@ -118,6 +119,9 @@ import {
   MultiColumn,
   ColumnDropCursor,
 
+  // Database
+  DatabaseBlock,
+
   // Suggestions
   createSlashSuggestion,
   ColonSuggestion,
@@ -171,6 +175,7 @@ export interface ExtensionOptions {
   UniqueID: UniqueIDOptions
 
   // Yiitap Custom Extensions
+  DatabaseBlock: DatabaseBlockOptions
   OAiBlock: AiBlockOptions
   OAudio: AudioOptions
   OBlockMath: BlockMathOptions
@@ -275,6 +280,7 @@ export const extensionRegistry: {
     }),
 
   // Yiitap
+  DatabaseBlock: (opts?) => DatabaseBlock.configure(opts),
   OAiBlock: (opts?) => OAiBlock.configure(opts),
   OAudio: (opts?) => OAudio.configure(opts),
   OBlockMath: (opts?) => OBlockMath.configure(opts),

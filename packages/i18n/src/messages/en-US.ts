@@ -51,6 +51,7 @@ export default {
     center: 'Center align',
     code: 'Code',
     codeBlock: 'Code Block',
+    database: 'Database',
     default: 'Default',
     defaultColor: 'Default Color',
     defaultFont: 'Default Font',
@@ -173,6 +174,10 @@ export default {
     content: 'Content',
     copy: 'Copy',
     cut: 'Cut',
+    database: {
+      blockAdd: 'Add an database block',
+      blockEmpty: 'Empty database block',
+    },
     download: 'Download',
     edit: 'Edit',
     embed: 'Embed',

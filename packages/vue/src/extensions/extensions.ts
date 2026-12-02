@@ -74,6 +74,10 @@ import {
 } from '@yiitap/extension-collapsible-heading'
 import OColorHighlighter from '@yiitap/extension-color-highlighter'
 import OContentGuard from '@yiitap/extension-content-guard'
+import {
+  DatabaseBlock,
+  type DatabaseBlockOptions,
+} from '@yiitap/extension-database'
 import OInlinePlaceholder from '@yiitap/extension-inline-placeholder'
 import {
   Column,
@@ -250,6 +254,9 @@ export {
   MultiColumn,
   ColumnDropCursor,
 
+  // Database
+  DatabaseBlock,
+
   // Suggestions
   createSlashSuggestion,
   ColonSuggestion,
@@ -294,6 +301,7 @@ export type {
   AiBlockOptions,
   AudioOptions,
   CalloutOptions,
+  DatabaseBlockOptions,
   EncryptedBlockOptions,
   EncryptionMetaOptions,
   OBlockquoteOptions,

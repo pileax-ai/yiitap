@@ -51,6 +51,7 @@ export default {
     center: '中央揃え',
     code: 'コード',
     codeBlock: 'コードブロック',
+    database: 'データベース',
     default: 'デフォルト',
     defaultColor: 'デフォルトの色',
     defaultFont: 'デフォルトのフォント',
@@ -173,6 +174,10 @@ export default {
     content: 'コンテンツ',
     copy: 'コピー',
     cut: 'カット',
+    database: {
+      blockAdd: 'データベースブロックを追加する',
+      blockEmpty: '空のデータベースブロック',
+    },
     download: 'ダウンロード',
     edit: '編集',
     embed: '埋め込み',

@@ -285,6 +285,14 @@ export const AdvancedBlocks: BlockOption[] = [
     icon: 'lock',
     color: BrandColor.deepOrange,
   },
+  {
+    label: 'editor.database',
+    value: 'databaseBlock',
+    keywords: 'database',
+    tips: 'database',
+    icon: 'cards',
+    color: BrandColor.cyan,
+  },
 ]
 
 export const AdvancedStyleBlocks: BlockOption[] = AdvancedBlocks.filter(
