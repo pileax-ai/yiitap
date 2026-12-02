@@ -1,5 +1,48 @@
 # @yiitap/vue
 
+## 0.21.0
+
+### Minor Changes
+
+- 366a11f: find-and-replace
+- f2e136f: encrypted block
+- 3102bb6: content-guard
+
+### Patch Changes
+
+- e2614eb: line-based cut/deleted inside a codeBlock
+- Updated dependencies [366a11f]
+- Updated dependencies [3856d0c]
+- Updated dependencies [f2e136f]
+- Updated dependencies [3102bb6]
+- Updated dependencies [e2614eb]
+  - @yiitap/i18n@0.21.0
+  - @yiitap/vue@0.21.0
+  - @yiitap/core@0.21.0
+  - @yiitap/extension-encrypted@0.21.0
+  - @yiitap/extension-shortcut@0.21.0
+  - @yiitap/extension-ai-block@0.21.0
+  - @yiitap/extension-content-guard@0.21.0
+  - @yiitap/extension-blockquote@0.21.0
+  - @yiitap/extension-callout@0.21.0
+  - @yiitap/extension-char-command@0.21.0
+  - @yiitap/extension-collapsible-heading@0.21.0
+  - @yiitap/extension-color-highlighter@0.21.0
+  - @yiitap/extension-embed@0.21.0
+  - @yiitap/extension-image@0.21.0
+  - @yiitap/extension-inline-placeholder@0.21.0
+  - @yiitap/extension-model-viewer@0.21.0
+  - @yiitap/extension-multi-column@0.21.0
+  - @yiitap/extension-placeholder@0.21.0
+  - @yiitap/extension-selection-decoration@0.21.0
+  - @yiitap/extension-table@0.21.0
+  - @yiitap/extension-table-wrapper@0.21.0
+  - @yiitap/extension-task-item@0.21.0
+  - @yiitap/extension-toggle-block@0.21.0
+  - @yiitap/extension-upload-manager@0.21.0
+  - @yiitap/extension-video@0.21.0
+  - @yiitap/util-emoji@0.21.0
+
 ## 0.20.0
 
 ### Minor Changes

@@ -1,5 +1,12 @@
 # @yiitap/core
 
+## 0.21.0
+
+### Minor Changes
+
+- f2e136f: encrypted block
+- 3102bb6: content-guard
+
 ## 0.20.0
 
 ### Minor Changes

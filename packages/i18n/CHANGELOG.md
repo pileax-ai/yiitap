@@ -1,5 +1,13 @@
 # @yiitap/i18n
 
+## 0.21.0
+
+### Minor Changes
+
+- 366a11f: find-and-replace
+- 3856d0c: extension: database-block
+- f2e136f: encrypted block
+
 ## 0.20.0
 
 ### Minor Changes

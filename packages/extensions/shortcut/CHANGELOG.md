@@ -1,5 +1,11 @@
 # @yiitap/extension-shortcut
 
+## 0.21.0
+
+### Patch Changes
+
+- e2614eb: line-based cut/deleted inside a codeBlock
+
 ## 0.20.0
 
 ### Minor Changes

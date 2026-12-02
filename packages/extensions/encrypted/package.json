@@ -1,7 +1,7 @@
 {
 	"name": "@yiitap/extension-encrypted",
 	"description": "Encrypted block and text extension",
-	"version": "0.20.0",
+	"version": "0.21.0",
 	"private": false,
 	"author": {
 		"name": "Yiitap",
