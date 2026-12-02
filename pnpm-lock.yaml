@@ -331,6 +331,12 @@ importers:
         specifier: workspace:*
         version: link:../../core
 
+  packages/extensions/database:
+    dependencies:
+      '@tiptap/core':
+        specifier: ^3.32.0
+        version: 3.32.0(@tiptap/pm@3.32.0)
+
   packages/extensions/embed:
     dependencies:
       '@tiptap/core':
