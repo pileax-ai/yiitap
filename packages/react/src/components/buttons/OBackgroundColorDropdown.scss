@@ -1,0 +1,19 @@
+.o-background-color-dropdown {
+  display: flex;
+
+  .o-command-btn {
+    width: 26px;
+
+    &.label {
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+
+      .indicator {
+        width: 16px;
+        height: 3px;
+        margin-top: -8px;
+      }
+    }
+  }
+}

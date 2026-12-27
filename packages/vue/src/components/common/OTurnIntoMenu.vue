@@ -48,7 +48,7 @@ import { computed, ref } from 'vue'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
 import { OIcon, OList, OListItem, OPopover } from '../../components/index'
-import { AllStyleBlocks } from '../../constants/block'
+import { AllStyleBlocks } from '@yiitap/shared'
 import { nodeViewProps } from '@tiptap/vue-3'
 
 const props = defineProps({

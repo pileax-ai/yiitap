@@ -25,7 +25,7 @@
 <script setup lang="ts">
 defineOptions({ name: 'ODialog' })
 
-import type { DialogOption } from '../../types/types'
+import type { DialogOption } from '@yiitap/shared'
 import { OBtn } from '../index'
 
 const props = defineProps<DialogOption>()

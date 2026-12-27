@@ -1,0 +1,42 @@
+/* Dropdown menu */
+.dropdown-menu {
+  background: var(--yii-bg-color);
+  border: 1px solid var(--yii-border-color);
+  border-radius: 0.7rem;
+  box-shadow: var(--yii-dropdown-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  overflow: auto;
+  padding: 0.4rem;
+  position: relative;
+
+  button {
+    align-items: center;
+    color: var(--yii-color);
+    background-color: transparent;
+    display: flex;
+    gap: 0.25rem;
+    text-align: left;
+    width: 100%;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.625rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+
+    &:hover,
+    &:hover.is-selected {
+      background-color: var(--yii-hover-bg-color);
+    }
+
+    &.is-selected {
+      background-color: var(--yii-hover-bg-color);
+    }
+
+    img {
+      height: 1em;
+      width: 1em;
+    }
+  }
+}

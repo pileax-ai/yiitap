@@ -1,0 +1,8 @@
+.o-inline-math-menu {
+  .o-input {
+    outline: none !important;
+    &:has(input:focus) {
+      background: transparent !important;
+    }
+  }
+}

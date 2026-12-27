@@ -1,0 +1,26 @@
+.o-node-view {
+  position: relative;
+
+  //  hover
+  // --------------------------------------------------
+  &.has-toolbar:hover,
+  &.show-toolbar {
+    .o-block-toolbar {
+      visibility: visible;
+    }
+  }
+
+  &:has(.is-dragging) {
+    .o-block-toolbar,
+    .caption,
+    .col-handler,
+    .row-handler {
+      display: none !important;
+    }
+
+    .tableWrapper {
+      padding: 10px;
+      margin: 0;
+    }
+  }
+}

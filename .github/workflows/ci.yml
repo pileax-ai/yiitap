@@ -46,10 +46,10 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
 
-      - name: Set node version to 20
+      - name: Set node version to 22
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22.11.0
           cache: 'pnpm'
 
       - run: pnpm install
@@ -65,10 +65,10 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
 
-      - name: Set node version to 20
+      - name: Set node version to 22
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22.11.0
           cache: 'pnpm'
 
       - run: pnpm install

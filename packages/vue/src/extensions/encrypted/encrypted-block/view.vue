@@ -93,7 +93,7 @@ import {
   OTextarea,
 } from '../../../components/index'
 import Toolbar from './toolbar.vue'
-import type { DialogOption } from '../../../types/types'
+import type { DialogOption } from '@yiitap/shared'
 
 const props = defineProps(nodeViewProps)
 

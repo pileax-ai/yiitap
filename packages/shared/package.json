@@ -1,0 +1,62 @@
+{
+	"name": "@yiitap/shared",
+	"description": "Shared constants, types, utils and styles for Yiitap",
+	"version": "0.21.1",
+	"private": false,
+	"author": {
+		"name": "Yiitap",
+		"email": "pileaxai@gmail.com"
+	},
+	"homepage": "",
+	"license": "MIT",
+	"type": "module",
+	"main": "dist/index.cjs",
+	"module": "dist/index.mjs",
+	"types": "dist/types/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/types/index.d.ts",
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.cjs"
+		},
+		"./style.css": "./dist/style.css",
+		"./dist/style.css": "./dist/style.css"
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"build": "pnpm build-lib && pnpm build-types",
+		"build-lib": "vite build",
+		"build-types": "tsc --emitDeclarationOnly",
+		"lint": "eslint 'src/**/*.ts'"
+	},
+	"dependencies": {
+		"uuid": "^10.0.0"
+	},
+	"peerDependencies": {
+		"@tiptap/core": "^3.32.0",
+		"@tiptap/pm": "^3.32.0",
+		"@yiitap/core": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/uuid": "^10.0.0",
+		"sass": "^1.69.5"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/pileax-ai/yiitap"
+	},
+	"bugs": {
+		"url": "https://github.com/pileax-ai/yiitap/issues"
+	},
+	"keywords": [
+		"editor",
+		"wysiwyg",
+		"block",
+		"notion",
+		"yiitap",
+		"tiptap"
+	]
+}

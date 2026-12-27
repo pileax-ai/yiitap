@@ -174,7 +174,7 @@ import {
   OMenubarBtn,
   ONodeView,
 } from '../../components/index'
-import { reduceUrlMeta } from '../../utils/embed'
+import { reduceUrlMeta } from '@yiitap/shared'
 import { MediaTypes } from '@yiitap/extension-embed'
 
 const props = defineProps(nodeViewProps)

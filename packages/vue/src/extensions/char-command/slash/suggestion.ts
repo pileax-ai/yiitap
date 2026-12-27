@@ -1,7 +1,7 @@
 import tippy, { type Instance, type Props } from 'tippy.js'
 import { VueRenderer } from '@tiptap/vue-3'
 import View from './view.vue'
-import { Blocks } from '../../../constants/block'
+import { Blocks } from '@yiitap/shared'
 import {
   type SuggestionProps,
   type SuggestionKeyDownProps,

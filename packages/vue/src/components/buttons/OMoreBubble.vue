@@ -32,7 +32,7 @@
 import { ref } from 'vue'
 import { ODivider, OIcon, OPopover } from '../index'
 import { getComponent } from '../menu'
-import { MoreBubble } from '../../constants/menu'
+import { MoreBubble } from '@yiitap/shared'
 import { Editor } from '@tiptap/core'
 
 defineProps({

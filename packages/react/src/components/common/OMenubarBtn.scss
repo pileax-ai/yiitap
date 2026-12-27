@@ -1,0 +1,22 @@
+.o-menubar-btn {
+  display: inline-flex;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &:has(.label) {
+    width: unset;
+    padding: 0 4px;
+  }
+
+  .content {
+    display: none;
+    padding: 100px;
+  }
+}

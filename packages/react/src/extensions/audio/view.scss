@@ -1,0 +1,55 @@
+.o-audio-view {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  width: 100%;
+  margin: 3px 0;
+
+  .audio-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 40px;
+    //background: red;
+
+    .o-block-toolbar {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      display: flex;
+      z-index: 1;
+    }
+
+    audio {
+      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      margin-top: 10px;
+    }
+
+    .caption {
+      width: 100%;
+      text-align: center;
+
+      .caption-input {
+        display: block;
+        width: 100%;
+        padding: 0;
+        caret-color: transparent !important;
+        outline: none;
+        background: transparent !important;
+
+        input {
+          font-size: 0.8rem;
+          color: var(--yii-caption-color);
+          height: unset;
+          padding: 0;
+        }
+      }
+
+      span {
+        font-size: 0.8rem;
+        color: var(--yii-caption-color);
+      }
+    }
+  }
+}

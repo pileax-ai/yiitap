@@ -1,0 +1,38 @@
+.o-callout-color-board {
+  .color-row {
+    display: flex;
+    justify-content: flex-start;
+
+    &:nth-child(2) {
+      margin: 8px 0 8px 0;
+    }
+
+    .o-tooltip {
+      margin-left: 4px;
+      border-radius: 2px;
+
+      &:first-child {
+        margin: 0;
+      }
+
+      .border {
+        border: solid 1px rgba(0, 0, 0, 0.05);
+      }
+
+      .o-command-btn {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  .fore-colors {
+    .o-command-btn {
+      border: solid 1px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  .back-colors {
+    margin-top: 10px;
+  }
+}

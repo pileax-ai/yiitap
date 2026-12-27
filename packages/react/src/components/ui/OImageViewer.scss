@@ -1,0 +1,128 @@
+.o-image-viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  user-select: none;
+
+  .dialog-box {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-radius: 8px;
+    min-width: 75vw;
+    min-height: 75vh;
+    height: 100vh;
+    width: 100vw;
+    resize: both;
+    overflow: auto;
+
+    .dialog-body {
+      display: flex;
+      flex: 1;
+      padding: 0;
+      overflow: hidden;
+      justify-content: center;
+      align-items: center;
+
+      .image-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+
+        img {
+          max-width: 100%;
+          max-height: 100%;
+          transition: transform 0.1s ease;
+          object-fit: contain;
+          border-radius: 4px;
+        }
+      }
+    }
+  }
+
+  header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 1rem;
+    z-index: 10001;
+
+    .o-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: rgba(#ffffff, 0.5);
+      background: rgba(0, 0, 0, 0.3);
+
+      &:hover {
+        color: #ffffff;
+        background: rgba(0, 0, 0, 0.6) !important;
+      }
+    }
+  }
+
+  footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    z-index: 10001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .action-group {
+      display: flex;
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.5);
+
+      &:not(:first-child) {
+        margin-left: 1rem;
+      }
+
+      .o-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 0;
+        color: rgba(#ffffff, 0.75);
+        background: transparent;
+        transition: all 0.2s ease;
+
+        &.scale {
+          font-size: 0.9rem;
+          width: 50px;
+          padding: 0;
+          opacity: 0.6;
+          cursor: default;
+        }
+
+        &.disabled {
+          color: rgba(#ffffff, 0.2) !important;
+          cursor: not-allowed !important;
+        }
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1) !important;
+          color: #ffffff;
+        }
+
+        &:first-child {
+          border-radius: 6px 0 0 6px;
+        }
+
+        &:last-child {
+          border-radius: 0 6px 6px 0;
+        }
+      }
+    }
+  }
+}

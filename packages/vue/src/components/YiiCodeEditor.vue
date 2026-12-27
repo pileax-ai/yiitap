@@ -221,10 +221,6 @@ defineExpose({
 </script>
 
 <style lang="scss">
-@use '../style/variables';
-@use '../style/app';
-@use '../style/tippy';
-@use '../style/tiptap';
-@use '../style/yiitap';
+@import '@yiitap/shared/style.css';
 @import '../../../icon/dist/yiitap-icon.css';
 </style>

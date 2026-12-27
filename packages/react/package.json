@@ -1,59 +1,147 @@
 {
-  "name": "@yiitap/react",
-  "private": true,
-  "version": "0.19.3",
-  "type": "module",
-  "main": "dist/index.cjs",
-  "module": "dist/index.mjs",
-  "typings": "types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./types/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
-    },
-    "./*": "./*"
-  },
-  "files": [
-    "dist",
-    "types",
-    "README.md"
-  ],
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.21.0",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "@vitejs/plugin-react": "^4.3.4",
-    "eslint": "^9.21.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "globals": "^15.15.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/pileax-ai/yiitap"
-  },
-  "bugs": {
-    "url": "https://github.com/pileax-ai/yiitap/issues"
-  },
-  "keywords": [
-    "editor",
-    "wysiwyg",
-    "block",
-    "notion",
-    "yiitap",
-    "tiptap",
-    "typescript",
-    "react"
-  ]
+	"name": "@yiitap/react",
+	"description": "A WYSIWYG rich-text block-based editor built on top of tiptap.",
+	"version": "0.21.1",
+	"private": false,
+	"author": {
+		"name": "Yiitap",
+		"email": "pileaxai@gmail.com"
+	},
+	"homepage": "https://github.com/pileax-ai/yiitap",
+	"license": "MIT",
+	"type": "module",
+	"main": "dist/index.cjs",
+	"module": "dist/index.mjs",
+	"typings": "types/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./types/index.d.ts",
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.cjs"
+		},
+		"./*": "./*"
+	},
+	"files": [
+		"dist",
+		"types",
+		"README.md"
+	],
+	"scripts": {
+		"dev-server": "pnpm --parallel vite",
+		"dev-types": "tsc --noEmit -p tsconfig.app.json --watch",
+		"build": "pnpm build-lib && pnpm build-types",
+		"build-lib": "vite build",
+		"build-types": "tsc --emitDeclarationOnly --declaration -p tsconfig.app.json",
+		"lint": "eslint 'src/**/*.{ts,tsx}'",
+		"test": "vitest",
+		"test-ci": "vitest --run"
+	},
+	"dependencies": {
+		"@floating-ui/dom": "^1.7.4",
+		"@yiitap/shared": "workspace:*",
+		"tippy.js": "^6.3.7"
+	},
+	"peerDependencies": {
+		"@mermaid-js/layout-elk": "^0.2.0",
+		"@tiptap/core": "^3.32.0",
+		"@tiptap/extension-audio": "^3.32.0",
+		"@tiptap/extension-bubble-menu": "^3.32.0",
+		"@tiptap/extension-code-block-lowlight": "^3.32.0",
+		"@tiptap/extension-collaboration": "^3.32.0",
+		"@tiptap/extension-collaboration-caret": "^3.32.0",
+		"@tiptap/extension-details": "^3.32.0",
+		"@tiptap/extension-document": "^3.32.0",
+		"@tiptap/extension-find-and-replace": "3.32.0",
+		"@tiptap/extension-floating-menu": "^3.32.0",
+		"@tiptap/extension-font-family": "^3.32.0",
+		"@tiptap/extension-heading": "^3.32.0",
+		"@tiptap/extension-highlight": "^3.32.0",
+		"@tiptap/extension-horizontal-rule": "^3.32.0",
+		"@tiptap/extension-image": "^3.32.0",
+		"@tiptap/extension-link": "^3.32.0",
+		"@tiptap/extension-list": "^3.32.0",
+		"@tiptap/extension-mathematics": "^3.32.0",
+		"@tiptap/extension-mention": "^3.32.0",
+		"@tiptap/extension-paragraph": "^3.32.0",
+		"@tiptap/extension-subscript": "^3.32.0",
+		"@tiptap/extension-superscript": "^3.32.0",
+		"@tiptap/extension-table": "^3.32.0",
+		"@tiptap/extension-text": "^3.32.0",
+		"@tiptap/extension-text-align": "^3.32.0",
+		"@tiptap/extension-text-style": "^3.32.0",
+		"@tiptap/extension-typography": "^3.32.0",
+		"@tiptap/extension-underline": "^3.32.0",
+		"@tiptap/extension-unique-id": "^3.32.0",
+		"@tiptap/extensions": "^3.32.0",
+		"@tiptap/markdown": "^3.32.0",
+		"@tiptap/pm": "^3.32.0",
+		"@tiptap/react": "^3.32.0",
+		"@tiptap/starter-kit": "^3.32.0",
+		"@tiptap/suggestion": "^3.32.0",
+		"@yiitap/core": "workspace:*",
+		"@yiitap/extension-ai-block": "workspace:*",
+		"@yiitap/extension-blockquote": "workspace:*",
+		"@yiitap/extension-callout": "workspace:*",
+		"@yiitap/extension-char-command": "workspace:*",
+		"@yiitap/extension-collapsible-heading": "workspace:*",
+		"@yiitap/extension-color-highlighter": "workspace:*",
+		"@yiitap/extension-content-guard": "workspace:*",
+		"@yiitap/extension-database": "workspace:*",
+		"@yiitap/extension-embed": "workspace:*",
+		"@yiitap/extension-encrypted": "workspace:*",
+		"@yiitap/extension-image": "workspace:*",
+		"@yiitap/extension-inline-placeholder": "workspace:*",
+		"@yiitap/extension-model-viewer": "workspace:*",
+		"@yiitap/extension-multi-column": "workspace:*",
+		"@yiitap/extension-placeholder": "workspace:*",
+		"@yiitap/extension-selection-decoration": "workspace:*",
+		"@yiitap/extension-shortcut": "workspace:*",
+		"@yiitap/extension-table": "workspace:*",
+		"@yiitap/extension-table-wrapper": "workspace:*",
+		"@yiitap/extension-task-item": "workspace:*",
+		"@yiitap/extension-toggle-block": "workspace:*",
+		"@yiitap/extension-upload-manager": "workspace:*",
+		"@yiitap/extension-video": "workspace:*",
+		"@yiitap/i18n": "workspace:*",
+		"@yiitap/util-emoji": "workspace:*",
+		"katex": "^0.16.25",
+		"lowlight": "^3.3.0",
+		"markdown-it": "^14.1.1",
+		"mermaid": "^11.12.0",
+		"react": "^18.0.0 || ^19.0.0",
+		"react-dom": "^18.0.0 || ^19.0.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.21.0",
+		"@types/react": "^19.0.10",
+		"@types/react-dom": "^19.0.4",
+		"@vitejs/plugin-react": "^4.3.4",
+		"eslint": "^9.21.0",
+		"eslint-plugin-react-hooks": "^5.1.0",
+		"eslint-plugin-react-refresh": "^0.4.19",
+		"globals": "^15.15.0",
+		"highlight.js": "^11.11.0",
+		"jsdom": "^22.1.0",
+		"rollup-plugin-visualizer": "^5.14.0",
+		"typescript": "^5.2.2",
+		"vite": "^6.2.0",
+		"vite-plugin-inspect": "^11.0.0",
+		"vitest": "^3.0.8"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/pileax-ai/yiitap"
+	},
+	"bugs": {
+		"url": "https://github.com/pileax-ai/yiitap/issues"
+	},
+	"keywords": [
+		"editor",
+		"wysiwyg",
+		"notion",
+		"yiitap",
+		"tiptap",
+		"typescript",
+		"react"
+	]
 }

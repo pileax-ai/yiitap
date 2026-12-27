@@ -1,0 +1,25 @@
+.o-table-grid {
+  .rows {
+    display: flex;
+    justify-content: flex-start;
+    cursor: pointer;
+  }
+
+  .cell {
+    height: 20px;
+    width: 20px;
+    margin: 4px;
+    border: solid 1px #ccc;
+    border-radius: 2px;
+  }
+
+  .cell.selected {
+    border: solid 1px #1976d2;
+    background: rgba(#1976d2, 0.2);
+  }
+
+  footer {
+    text-align: center;
+    padding-top: 10px;
+  }
+}

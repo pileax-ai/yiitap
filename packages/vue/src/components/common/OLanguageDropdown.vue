@@ -64,7 +64,7 @@ import {
 } from '../index'
 
 import useI18n from '../../hooks/useI18n'
-import { Languages } from '../../constants/language'
+import { Languages } from '@yiitap/shared'
 
 const props = defineProps({
   language: {

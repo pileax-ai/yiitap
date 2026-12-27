@@ -34,7 +34,7 @@ import {
   type InlinePlaceholderMeta,
 } from '@yiitap/extension-placeholder'
 import { getComponent } from '../menu'
-import { DefaultFloating } from '../../constants/menu'
+import { DefaultFloating } from '@yiitap/shared'
 import { ODivider, OMenubarBtn } from '../index'
 
 const props = defineProps({

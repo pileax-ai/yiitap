@@ -1,0 +1,59 @@
+.o-scroll-area {
+  position: relative;
+  max-height: var(--qsa-max-height);
+  overflow: hidden;
+
+  &__content {
+    max-height: var(--qsa-max-height);
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    // Hide native scrollbar
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__inner {
+    // Content container
+  }
+
+  &__bar {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    width: var(--qsa-bar-size);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &:hover &__bar,
+  &__bar.is-dragging {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-radius: calc(var(--qsa-bar-size) / 2);
+    background: var(--yii-divider-bg-color, rgba(0, 0, 0, 0.25));
+    cursor: pointer;
+    will-change: transform;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: var(--yii-divider-bg-color, rgba(0, 0, 0, 0.4));
+    }
+  }
+
+  &__bar.is-dragging &__thumb {
+    background: var(--yii-divider-bg-color, rgba(0, 0, 0, 0.4));
+  }
+}

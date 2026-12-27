@@ -1,0 +1,37 @@
+.o-block-toolbar {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 3px;
+  visibility: hidden;
+
+  .button-group {
+    display: flex;
+
+    .o-popover:first-child,
+    .o-tooltip:first-child {
+      .o-command-btn {
+        border-radius: 3px 0 0 3px;
+      }
+    }
+
+    .o-popover:last-child {
+      .o-command-btn {
+        border-radius: 0 3px 3px 0;
+      }
+    }
+  }
+
+  .o-command-btn {
+    color: #ffffff;
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .o-icon {
+      color: #ffffff;
+    }
+
+    .label {
+      font-size: 0.6rem !important;
+    }
+  }
+}

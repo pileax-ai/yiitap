@@ -42,21 +42,12 @@ import { computed, type PropType, ref } from 'vue'
 import { nodeViewProps } from '@tiptap/vue-3'
 import useI18n from '../../../hooks/useI18n'
 import useTiptap from '../../../hooks/useTiptap'
-import { isExtensionInstalled } from '../../../utils'
 import {
-  ODivider,
-  OIcon,
-  OList,
-  OListItem,
-  OMenubarBtn,
-} from '../../../components/index'
-import {
+  isExtensionInstalled,
   DefaultBlockMenuOptions,
   BasicBlocks,
   CommonBlocks,
   AdvancedStyleBlocks,
-} from '../../../constants/block'
-import {
   EmptyAiBlock,
   EmptyAudio,
   EmptyBlockquote,
@@ -74,7 +65,14 @@ import {
   EmptyTaskItem,
   EmptyVideo,
   buildEmptyToggleBlock,
-} from '../../../constants/empty-block'
+} from '@yiitap/shared'
+import {
+  ODivider,
+  OIcon,
+  OList,
+  OListItem,
+  OMenubarBtn,
+} from '../../../components/index'
 
 const props = defineProps({
   ...nodeViewProps,

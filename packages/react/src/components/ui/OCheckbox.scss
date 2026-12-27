@@ -1,0 +1,27 @@
+.o-checkbox {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  box-sizing: border-box;
+
+  &__main {
+    display: flex;
+    flex: 0;
+    align-items: center;
+
+    input {
+      width: 16px;
+      height: 16px;
+
+      &:focus {
+        outline: none !important;
+      }
+    }
+  }
+
+  &__suffix {
+    flex: 1;
+    padding: 0 4px;
+  }
+}

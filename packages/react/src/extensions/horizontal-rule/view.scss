@@ -1,0 +1,17 @@
+.o-horizontal-view {
+  position: relative;
+
+  .horizontal {
+    padding: 12px 0;
+
+    hr {
+      margin: 0;
+      border-width: 0.5px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--yii-divider-bg-color);
+    }
+  }
+}

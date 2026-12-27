@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { getComponent } from '../menu'
-import { DefaultMenu, TableMenu } from '../../constants/menu'
+import { DefaultMenu, TableMenu } from '@yiitap/shared'
 import { ODivider } from '../index'
 
 const props = defineProps({

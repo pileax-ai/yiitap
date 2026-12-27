@@ -115,7 +115,7 @@ import {
   OMenubarBtn,
   ONodeView,
 } from '../../components/index'
-import type { DialogOption } from '../../types/types'
+import type { DialogOption } from '@yiitap/shared'
 
 const props = defineProps(nodeViewProps)
 
