@@ -31,7 +31,8 @@
 		"build-app-vue": "pnpm -F 'app-vue' run build",
 		"publish": "pnpm build && pnpm changeset publish",
 		"pre-push": "pnpm lint-fix && pnpm test-ci && pnpm build",
-		"preview": "pnpm -F 'app-vue' preview"
+		"preview": "pnpm -F 'app-vue' preview",
+		"preview-react": "pnpm -F 'app-react' preview"
 	},
 	"packageManager": "pnpm@10.6.2",
 	"devDependencies": {

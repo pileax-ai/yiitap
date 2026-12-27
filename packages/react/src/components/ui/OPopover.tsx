@@ -2,9 +2,13 @@
  * tippy: https://atomiks.github.io/tippyjs/v6/all-props/
  */
 import {
+  createContext,
   forwardRef,
+  useCallback,
+  useContext,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   type ReactNode,
 } from 'react'
@@ -16,6 +20,33 @@ import 'tippy.js/animations/perspective.css'
 
 import { useTheme } from '../../hooks'
 import { cx } from '@yiitap/shared'
+
+type PopoverAncestorListener = (open: boolean) => void
+
+const PopoverAncestorsContext = createContext<PopoverAncestorListener[]>([])
+
+// Maps a popover's content element to its trigger element so clicks can be
+// traced back through nested popovers (a submenu's popper is appended directly
+// to <body>, outside the outer popover's popper DOM).
+const popoverContentOwners = new WeakMap<Element, Element>()
+
+function closestPopoverContent(el: Element | null): Element | null {
+  return el?.closest('.popover-content') ?? null
+}
+
+function isTargetInNestedPopover(instance: Instance<Props>, event: Event) {
+  const target = (event.composedPath?.()[0] ?? event.target) as Element | null
+  if (!target || typeof target.closest !== 'function') return false
+
+  let contentEl: Element | null = closestPopoverContent(target)
+  while (contentEl) {
+    const owner = popoverContentOwners.get(contentEl)
+    if (!owner) break
+    if (instance.popper.contains(owner)) return true
+    contentEl = closestPopoverContent(owner)
+  }
+  return false
+}
 
 export interface OPopoverHandle {
   setShow: (show: boolean) => void
@@ -77,6 +108,43 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
 
     const triggerRef = useRef<HTMLDivElement | null>(null)
     const instanceRef = useRef<Instance<Props> | null>(null)
+
+    const parentAncestorListeners = useContext(PopoverAncestorsContext)
+    const parentAncestorListenersRef = useRef(parentAncestorListeners)
+    parentAncestorListenersRef.current = parentAncestorListeners
+
+    const notifiedOpenRef = useRef(false)
+    const nestedOpenCountRef = useRef(0)
+    const originalHideOnClickRef = useRef<Props['hideOnClick']>(true)
+
+    const notifyAncestors = useCallback((open: boolean) => {
+      if (open === notifiedOpenRef.current) return
+      notifiedOpenRef.current = open
+      parentAncestorListenersRef.current.forEach((listener) => listener(open))
+    }, [])
+
+    const handleNestedOpenChange = useCallback((open: boolean) => {
+      const prev = nestedOpenCountRef.current
+      const next = Math.max(0, prev + (open ? 1 : -1))
+      nestedOpenCountRef.current = next
+
+      const instance = instanceRef.current
+      if (!instance || instance.state.isDestroyed) return
+
+      if (prev === 0 && next > 0) {
+        // A nested popover is open: a click inside its popper is outside this
+        // popper's DOM, so prevent tippy from hiding this popover on mousedown.
+        originalHideOnClickRef.current = instance.props.hideOnClick
+        instance.setProps({ hideOnClick: false })
+      } else if (prev > 0 && next === 0) {
+        instance.setProps({ hideOnClick: originalHideOnClickRef.current })
+      }
+    }, [])
+
+    const childAncestorListeners = useMemo(
+      () => [...parentAncestorListeners, handleNestedOpenChange],
+      [parentAncestorListeners, handleNestedOpenChange]
+    )
 
     // The popover content is rendered into an imperatively created element
     // that tippy.js moves into its popper (appended to <body>). Using a portal
@@ -146,15 +214,21 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
 
     useEffect(() => {
       const triggerEl = triggerRef.current
+      const contentEl = contentElRef.current
       if (!triggerEl) return
+
+      if (contentEl) {
+        popoverContentOwners.set(contentEl, triggerEl)
+      }
 
       const instance = tippy(triggerEl, {
         appendTo: () => document.body,
         animation: 'shift-away', // perspective, scale, shift-away
         arrow,
-        content: contentElRef.current ?? undefined,
+        content: contentEl ?? undefined,
         duration,
         delay,
+        hideOnClick: nestedOpenCountRef.current > 0 ? false : true,
         interactive: true,
         offset,
         placement: placement as Placement,
@@ -163,11 +237,14 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
         onShow: (inst) => {
           inst.popper.classList.add(latestRef.current.tippyClass || 'tippy')
           latestRef.current.onShowChange?.(true)
+          notifyAncestors(true)
         },
         onHide: () => {
           latestRef.current.onShowChange?.(false)
+          notifyAncestors(false)
         },
-        onClickOutside: () => {
+        onClickOutside: (inst, event) => {
+          if (isTargetInNestedPopover(inst, event)) return
           latestRef.current.onClickOutside?.()
         },
       })
@@ -177,6 +254,10 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
       return () => {
         instance.destroy()
         instanceRef.current = null
+        if (contentEl) {
+          popoverContentOwners.delete(contentEl)
+        }
+        notifyAncestors(false)
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
@@ -197,7 +278,12 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
         {trigger}
         {!disable &&
           contentElRef.current &&
-          createPortal(children, contentElRef.current)}
+          createPortal(
+            <PopoverAncestorsContext.Provider value={childAncestorListeners}>
+              {children}
+            </PopoverAncestorsContext.Provider>,
+            contentElRef.current
+          )}
       </div>
     )
   }

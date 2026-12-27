@@ -78,4 +78,94 @@ describe('OPopover', () => {
     act(() => root.unmount())
     container.remove()
   })
+
+  it('keeps outer popover open when clicking content of a nested popover', async () => {
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root = createRoot(container)
+    let innerClicks = 0
+
+    function Nested({ onInnerClick }: { onInnerClick: () => void }) {
+      return (
+        <OPopover
+          triggerMode="click"
+          trigger={
+            <button id="outer-trigger" type="button">
+              outer
+            </button>
+          }
+        >
+          <div id="outer-content">
+            <OPopover
+              triggerMode="click"
+              trigger={
+                <button id="inner-trigger" type="button">
+                  inner
+                </button>
+              }
+            >
+              <button
+                id="inner-btn"
+                type="button"
+                onClick={() => onInnerClick()}
+              >
+                emoji
+              </button>
+            </OPopover>
+          </div>
+        </OPopover>
+      )
+    }
+
+    await act(async () => {
+      root.render(<Nested onInnerClick={() => innerClicks++} />)
+    })
+
+    const outerTrigger = container.querySelector(
+      '#outer-trigger'
+    ) as HTMLButtonElement
+    await act(async () => {
+      outerTrigger.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    })
+    await act(async () => {
+      await wait(250)
+    })
+
+    const innerTrigger = document.querySelector(
+      '#inner-trigger'
+    ) as HTMLButtonElement
+    expect(innerTrigger).toBeTruthy()
+    await act(async () => {
+      innerTrigger.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    })
+    await act(async () => {
+      await wait(250)
+    })
+
+    const innerBtn = document.querySelector('#inner-btn') as HTMLButtonElement
+    expect(innerBtn).toBeTruthy()
+
+    const outerPopoverEl = outerTrigger.closest('.o-popover') as any
+    expect(outerPopoverEl._tippy?.state.isVisible).toBe(true)
+
+    // Pressing a button inside the nested popper must not hide the outer popover
+    await act(async () => {
+      innerBtn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+    })
+    await act(async () => {
+      await wait(50)
+    })
+    expect(outerPopoverEl._tippy?.state.isVisible).toBe(true)
+
+    await act(async () => {
+      innerBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    })
+    await act(async () => {
+      await wait(50)
+    })
+    expect(innerClicks).toBe(1)
+
+    act(() => root.unmount())
+    container.remove()
+  })
 })
