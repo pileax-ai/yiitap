@@ -1,6 +1,6 @@
 {
   "name": "@yiitap/react-preset",
-  "version": "0.21.1",
+  "version": "0.22.0",
   "description": "Preset package that bundles all dependencies for @yiitap/react",
   "keywords": [],
   "author": {
