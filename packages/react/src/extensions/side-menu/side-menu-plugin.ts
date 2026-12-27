@@ -17,6 +17,7 @@ import {
   getNodeElementFromPos,
   getNodePosFromCoords,
   getNodePosFromSelection,
+  getNodeViewLayoutElement,
 } from './utils'
 
 export const SideMenuPluginKey = new PluginKey('sideMenu')
@@ -72,6 +73,7 @@ export class SideMenuView {
   public tippyOptions?: Partial<Props>
   public updateDelay: number
   private updateDebounceTimer: number | undefined
+  private resizeObserver: ResizeObserver | undefined
 
   constructor({
     editor,
@@ -90,6 +92,19 @@ export class SideMenuView {
     // Detaches menu content from its current parent
     this.element.remove()
     this.element.style.visibility = 'visible'
+
+    // The menu content is rendered by React after the plugin transaction has
+    // been handled, so tippy may initialize the popper while it is still
+    // empty (height 0). When the content grows, tippy does not reposition
+    // automatically: the menu would stay vertically off by half its height
+    // and jump on the next update. Re-run popper layout whenever the menu
+    // content resizes.
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => {
+        this.tippy?.popperInstance?.update()
+      })
+      this.resizeObserver.observe(this.element)
+    }
   }
 
   mousedownHandler = () => {
@@ -191,13 +206,17 @@ export class SideMenuView {
       return
     }
 
+    // React node views are wrapped in a `display: contents` element which has
+    // no layout box; measure the rendered node view element instead.
+    const layoutElement = getNodeViewLayoutElement(nodeElement) ?? nodeElement
+
     this.createTooltip()
 
     this.tippy?.setProps({
       getReferenceClientRect:
         this.tippyOptions?.getReferenceClientRect ||
         (() => {
-          return nodeElement.getBoundingClientRect()
+          return layoutElement.getBoundingClientRect()
         }),
     })
 
@@ -219,6 +238,8 @@ export class SideMenuView {
         this.tippyBlurHandler
       )
     }
+    this.resizeObserver?.disconnect()
+    this.resizeObserver = undefined
     this.tippy?.destroy()
     this.view.dom.removeEventListener('dragstart', this.onDragStart)
   }
@@ -381,7 +402,8 @@ export class SideMenuPlugin {
             // This is used for avoiding table events conflict
             // TODO: Find a better way
             const element = getNodeElementFromCoords(coords, view)
-            const className = element?.className || ''
+            const layoutElement = getNodeViewLayoutElement(element) ?? element
+            const className = layoutElement?.className || ''
             const oldClassName = menuState.className
             if (
               className.indexOf('o-table-wrapper-view') >= 0 &&
