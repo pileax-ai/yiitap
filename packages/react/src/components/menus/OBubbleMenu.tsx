@@ -25,13 +25,13 @@ import {
   LinkBubble,
   TableBubble,
   TableLinkBubble,
-} from '../../constants/menu'
+  cx,
+} from '@yiitap/shared'
 import { ODivider } from '../ui/ODivider'
 import { OMenubarBtn } from '../common/OMenubarBtn'
 import { OAiMenu } from './OAiMenu'
 import { OInlineMathMenu } from './OInlineMathMenu'
 import type { AiOptions } from '@yiitap/core'
-import { cx } from '../../utils'
 import './OBubbleMenu.scss'
 
 export interface OBubbleMenuProps {

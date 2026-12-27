@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
 import type { AiOptions, ChatMessage } from '@yiitap/core'
 import { useAi, useI18n } from '../../hooks'
-import { AskAiBlocks, Prompts } from '../../constants'
-import { AiMessageChunks } from '../../constants/data'
-import { htmlToJSON } from '../../utils/convert'
+import {
+  AskAiBlocks,
+  Prompts,
+  AiMessageChunks,
+  htmlToJSON,
+} from '@yiitap/shared'
 
 import { OBlockPopover } from '../common/OBlockPopover'
 import { OBlockList } from '../common/OBlockList'

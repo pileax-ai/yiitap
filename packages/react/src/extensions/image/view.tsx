@@ -21,7 +21,7 @@ import useCommon from '../../hooks/useCommon'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
 import useEditorRefresh from '../../hooks/useEditorRefresh'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './view.scss'
 
 interface ImageViewState {

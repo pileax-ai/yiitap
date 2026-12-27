@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
-import { cx, type ClassValue } from '../../utils'
+import { cx, type ClassValue } from '@yiitap/shared'
 import { OIcon } from '../ui/OIcon'
 import { OTooltip } from '../ui/OTooltip'
 import './OCommandBtn.scss'

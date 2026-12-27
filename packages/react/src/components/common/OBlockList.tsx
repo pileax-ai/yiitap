@@ -6,7 +6,7 @@ import {
   type HTMLAttributes,
 } from 'react'
 import useI18n from '../../hooks/useI18n'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { ODivider } from '../ui/ODivider'
 import { OList } from '../ui/OList'
 import { OPopover, type OPopoverHandle } from '../ui/OPopover'

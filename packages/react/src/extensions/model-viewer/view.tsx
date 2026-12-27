@@ -12,8 +12,8 @@ import { OInput, type OInputHandle } from '../../components/ui/OInput'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
 import useEditorRefresh from '../../hooks/useEditorRefresh'
-import { cx } from '../../utils'
-import type { DialogOption } from '../../types/types'
+import { cx } from '@yiitap/shared'
+import type { DialogOption } from '@yiitap/shared'
 import './view.scss'
 
 // `model-viewer` is a custom element, not part of React's JSX intrinsic elements.

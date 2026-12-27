@@ -1,7 +1,7 @@
 import tippy, { type Instance, type Props } from 'tippy.js'
 import { ReactRenderer } from '@tiptap/react'
 import View from './view'
-import { Blocks } from '../../../constants/block'
+import { Blocks } from '@yiitap/shared'
 import {
   type SuggestionProps,
   type SuggestionKeyDownProps,

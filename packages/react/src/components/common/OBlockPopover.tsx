@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OPopover, type OPopoverHandle } from '../ui/OPopover'
 import './OBlockPopover.scss'
 

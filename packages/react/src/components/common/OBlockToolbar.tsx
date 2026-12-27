@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OPopover, type OPopoverHandle } from '../ui/OPopover'
 import { OBlockMenu } from './OBlockMenu'
 import { OCommandBtn } from './OCommandBtn'

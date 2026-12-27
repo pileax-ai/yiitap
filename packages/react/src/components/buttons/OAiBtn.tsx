@@ -1,4 +1,4 @@
-import { BrandColor } from '../../constants'
+import { BrandColor } from '@yiitap/shared'
 import useI18n from '../../hooks/useI18n'
 import { OCommonBtn } from '../common/OCommonBtn'
 import './OAiBtn.scss'

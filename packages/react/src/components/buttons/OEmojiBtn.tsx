@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import type { Editor } from '@tiptap/core'
 import { emojiGroups } from '@yiitap/util-emoji'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
 import { OCommandBtn } from '../common/OCommandBtn'

@@ -56,7 +56,7 @@
 import { computed, ref } from 'vue'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
-import { convertShortcut } from '../../utils/convert'
+import { convertShortcut, BlockMenus, AllStyleBlocks } from '@yiitap/shared'
 import {
   OCalloutColorBoard,
   ODivider,
@@ -68,7 +68,6 @@ import {
   OTextColorBoard,
   OTurnIntoMenu,
 } from '../../components/index'
-import { BlockMenus, AllStyleBlocks } from '../../constants/block'
 import { nodeViewProps } from '@tiptap/vue-3'
 
 const props = defineProps({

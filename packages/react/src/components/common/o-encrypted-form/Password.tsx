@@ -10,7 +10,7 @@ import { OIcon } from '../../ui/OIcon'
 import { OInput, type OInputHandle } from '../../ui/OInput'
 import useI18n from '../../../hooks/useI18n'
 import { MasterKeys } from '../../../hooks/useEncryption'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './Password.scss'
 
 interface FieldError {

@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react'
-import { cx, type ClassValue } from '../../utils'
+import { cx, type ClassValue } from '@yiitap/shared'
 import { OIcon } from './OIcon'
 import './OBtn.scss'
 

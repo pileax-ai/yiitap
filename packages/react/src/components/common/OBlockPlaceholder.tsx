@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OIcon } from '../ui/OIcon'
 import { OTooltip } from '../ui/OTooltip'
 import './OBlockPlaceholder.scss'

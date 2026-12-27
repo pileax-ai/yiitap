@@ -34,7 +34,7 @@ import {
   OMenubarBtn,
   OTurnIntoMenu,
 } from '../../../components/index'
-import { StyleBlocks } from '../../../constants/block'
+import { StyleBlocks } from '@yiitap/shared'
 
 const props = defineProps(nodeViewProps)
 const emit = defineEmits(['action'])

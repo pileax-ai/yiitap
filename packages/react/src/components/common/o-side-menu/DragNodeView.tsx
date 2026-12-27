@@ -3,8 +3,7 @@ import { OMenubarBtn } from '../OMenubarBtn'
 import { OTurnIntoMenu } from '../OTurnIntoMenu'
 import useI18n from '../../../hooks/useI18n'
 import useTiptap from '../../../hooks/useTiptap'
-import { StyleBlocks } from '../../../constants/block'
-import { cx } from '../../../utils'
+import { StyleBlocks, cx } from '@yiitap/shared'
 import './DragNodeView.scss'
 
 export interface DragNodeViewProps {

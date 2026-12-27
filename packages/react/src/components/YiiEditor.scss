@@ -1,8 +1,5 @@
-@use '../style/variables';
-@use '../style/app';
-@use '../style/tippy';
-@use '../style/tiptap';
-@use '../style/yiitap';
+@use '../style/react-renderer';
+@import '@yiitap/shared/style.css';
 @import '../../../icon/dist/yiitap-icon.css';
 @import '@yiitap/extension-multi-column/dist/style.css';
 @import '@yiitap/extension-toggle-block/dist/style.css';

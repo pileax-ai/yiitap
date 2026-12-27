@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OIcon } from '../ui/OIcon'
 import './OColorBoard.scss'
 

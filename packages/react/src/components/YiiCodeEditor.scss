@@ -1,6 +1,3 @@
-@use '../style/variables';
-@use '../style/app';
-@use '../style/tippy';
-@use '../style/tiptap';
-@use '../style/yiitap';
+@use '../style/react-renderer';
+@import '@yiitap/shared/style.css';
 @import '../../../icon/dist/yiitap-icon.css';

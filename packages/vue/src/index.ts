@@ -14,11 +14,9 @@ const YiiEditorPlugin = {
 // Yiitap
 export { YiiEditor, YiiEditorPlugin, YiiCodeEditor }
 export * from './components'
-export * from './constants'
+export * from '@yiitap/shared'
 export * from './extensions'
 export * from './hooks'
-export * from './utils'
-export * from './types/types'
 export * from '@yiitap/core'
 
 // Tiptap

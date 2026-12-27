@@ -46,7 +46,7 @@ export function getNodeElementFromPos(pos: number, view: EditorView) {
  * Resolve the element that actually has a layout box for a top-level node.
  *
  * `@tiptap/react` wraps every node view in a `.react-renderer` element, which
- * Yiitap makes `display: contents` (see `style/yiitap.scss`) so it does not
+ * Yiitap makes `display: contents` (see `@yiitap/shared` styles) so it does not
  * participate in layout like the Vue node view root does. Such wrappers have an
  * empty bounding rect, so anything relying on layout (tippy positioning,
  * class names used by side-menu logic) must look at the rendered child instead.

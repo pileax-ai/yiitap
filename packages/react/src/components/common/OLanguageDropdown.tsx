@@ -5,8 +5,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import { Languages } from '../../constants/language'
-import { cx } from '../../utils'
+import { Languages, cx } from '@yiitap/shared'
 import { OBtn } from '../ui/OBtn'
 import { OIcon } from '../ui/OIcon'
 import { OInput, type OInputHandle } from '../ui/OInput'

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { OBlockPopover } from './OBlockPopover'
 import { OTooltip } from '../ui/OTooltip'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OTableCellHandler.scss'
 
 export interface OTableCellHandlerProps {

@@ -9,7 +9,7 @@ import { OTextarea, type OTextareaHandle } from '../../components/ui/OTextarea'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
 import useEditorRefresh from '../../hooks/useEditorRefresh'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './view.scss'
 
 export function View(props: ReactNodeViewProps) {

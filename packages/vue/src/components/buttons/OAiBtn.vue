@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import OCommonBtn from '../common/OCommonBtn.vue'
-import { BrandColor } from '../../constants'
+import { BrandColor } from '@yiitap/shared'
 import useI18n from '../../hooks/useI18n'
 
 const props = defineProps({

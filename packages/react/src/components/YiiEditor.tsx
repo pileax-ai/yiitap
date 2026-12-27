@@ -23,15 +23,14 @@ import { OFloatingMenu } from './menus/OFloatingMenu'
 import { OSideMenu } from './menus/OSideMenu'
 
 import useI18n, { setLocale as setGlobalLocale } from '../hooks/useI18n'
-import { isExtensionInstalled } from '../utils'
+import { isExtensionInstalled, cx } from '@yiitap/shared'
+import type { SideMenuAddType } from '@yiitap/shared'
 import {
   OPlaceholder,
   createExtensionList,
   type ExtensionsProp,
 } from '../extensions'
-import type { SideMenuAddType } from '../types/types'
 import { YiitapProvider } from '../context'
-import { cx } from '../utils'
 import './YiiEditor.scss'
 
 export interface SideMenuConfig {

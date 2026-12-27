@@ -15,7 +15,7 @@ import 'tippy.js/animations/shift-away.css'
 import 'tippy.js/animations/perspective.css'
 
 import { useTheme } from '../../hooks'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 
 export interface OPopoverHandle {
   setShow: (show: boolean) => void

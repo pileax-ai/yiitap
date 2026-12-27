@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
 import useEditorRefresh from '../../hooks/useEditorRefresh'

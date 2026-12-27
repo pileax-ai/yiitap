@@ -58,7 +58,7 @@ import {
   OListItem,
   OPopover,
 } from '../../../components/index'
-import { BlockMenus } from '../../../constants/block'
+import { BlockMenus } from '@yiitap/shared'
 
 const props = defineProps({
   editor: {

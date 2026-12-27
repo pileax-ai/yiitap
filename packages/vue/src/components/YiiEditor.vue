@@ -72,13 +72,12 @@ import OFloatingMenu from './menus/OFloatingMenu.vue'
 import OSideMenu from './menus/OSideMenu.vue'
 
 import useI18n from '../hooks/useI18n'
-import { isExtensionInstalled } from '../utils'
+import { isExtensionInstalled, type SideMenuAddType } from '@yiitap/shared'
 import {
   OPlaceholder,
   createExtensionList,
   type ExtensionsProp,
 } from '../extensions'
-import { type SideMenuAddType } from '../types/types'
 
 interface SideMenuConfig {
   show: boolean
@@ -193,7 +192,7 @@ const props = defineProps({
    * Configure the list of menu items you want to enable in main menu.
    *
    * By default, Yiitap uses
-   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/vue/src/constants/menu.ts" target="_blank">DefaultMenu</a>.
+   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/shared/src/constants/menu.ts" target="_blank">DefaultMenu</a>.
    */
   mainMenu: {
     type: Array as () => string[],
@@ -203,7 +202,7 @@ const props = defineProps({
    * Configure the list of menu items you want to enable in table menu.
    *
    * By default, Yiitap uses
-   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/vue/src/constants/menu.ts" target="_blank">TableMenu</a>.
+   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/shared/src/constants/menu.ts" target="_blank">TableMenu</a>.
    */
   tableMenu: {
     type: Array as () => string[],
@@ -213,7 +212,7 @@ const props = defineProps({
    * Configure the list of menu items you want to enable in bubble menu.
    *
    * By default, Yiitap uses
-   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/vue/src/constants/menu.ts" target="_blank">DefaultBubble</a>.
+   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/shared/src/constants/menu.ts" target="_blank">DefaultBubble</a>.
    */
   bubbleMenu: {
     type: Array as () => string[],
@@ -223,7 +222,7 @@ const props = defineProps({
    * Configure the list of menu items you want to enable in floating menu.
    *
    * By default, Yiitap uses
-   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/vue/src/constants/menu.ts" target="_blank">DefaultFloating</a>.
+   * <a href="https://github.com/pileax-ai/yiitap/blob/main/packages/shared/src/constants/menu.ts" target="_blank">DefaultFloating</a>.
    */
   floatingMenu: {
     type: Array as () => string[],
@@ -503,11 +502,7 @@ defineExpose({
 </script>
 
 <style lang="scss">
-@use '../style/variables';
-@use '../style/app';
-@use '../style/tippy';
-@use '../style/tiptap';
-@use '../style/yiitap';
+@import '@yiitap/shared/style.css';
 @import '../../../icon/dist/yiitap-icon.css';
 @import '@yiitap/extension-multi-column/dist/style.css';
 @import '@yiitap/extension-toggle-block/dist/style.css';

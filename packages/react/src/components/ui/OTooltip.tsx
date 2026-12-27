@@ -6,7 +6,7 @@ import tippy, { type Instance, type Placement, type Props } from 'tippy.js'
 import 'tippy.js/animations/perspective.css'
 
 import { useTheme } from '../../hooks'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OTooltip.scss'
 
 export interface OTooltipProps {

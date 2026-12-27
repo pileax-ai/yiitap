@@ -13,7 +13,7 @@ import { OInput, type OInputHandle } from '../../ui/OInput'
 import useI18n from '../../../hooks/useI18n'
 import useEditorRefresh from '../../../hooks/useEditorRefresh'
 import { MasterKeys } from '../../../hooks/useEncryption'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './Verifier.scss'
 
 export interface OEncryptedFormVerifierProps {

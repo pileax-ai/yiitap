@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OIcon.scss'
 
 export interface OIconProps extends Omit<

@@ -8,7 +8,7 @@ import {
 } from '../../extensions/side-menu'
 import { AddNode } from '../common/o-side-menu/AddNode'
 import { DragNode } from '../common/o-side-menu/DragNode'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OSideMenu.scss'
 
 export interface OSideMenuProps {

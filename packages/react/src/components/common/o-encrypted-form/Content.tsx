@@ -8,7 +8,7 @@ import { OTextarea, type OTextareaHandle } from '../../ui/OTextarea'
 import useI18n from '../../../hooks/useI18n'
 import useEditorRefresh from '../../../hooks/useEditorRefresh'
 import { MasterKeys } from '../../../hooks/useEncryption'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './Content.scss'
 
 export interface OEncryptedFormContentProps {

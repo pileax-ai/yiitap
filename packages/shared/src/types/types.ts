@@ -1,3 +1,5 @@
+/// <reference types="@yiitap/core" />
+
 export interface DialogOption {
   show: boolean
   icon?: string

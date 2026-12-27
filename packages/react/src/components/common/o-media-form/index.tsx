@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Link from './Link'
 import Upload from './Upload'
 import useI18n from '../../../hooks/useI18n'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './index.scss'
 
 export interface OMediaFormProps {

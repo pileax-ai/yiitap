@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import useI18n from '../../hooks/useI18n'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OMenubarBtn } from './OMenubarBtn'
 import './OCalloutColorBoard.scss'
 

@@ -7,8 +7,7 @@ import { OList } from '../../ui/OList'
 import { OListItem } from '../../ui/OListItem'
 import { OPopover } from '../../ui/OPopover'
 import useI18n from '../../../hooks/useI18n'
-import { BlockMenus } from '../../../constants/block'
-import { cx } from '../../../utils'
+import { BlockMenus, cx } from '@yiitap/shared'
 import './DragNodeMenu.scss'
 
 export interface DragNodeMenuProps {

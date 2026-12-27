@@ -80,6 +80,7 @@
     "@yiitap/extension-upload-manager": "workspace:*",
     "@yiitap/extension-video": "workspace:*",
     "@yiitap/i18n": "workspace:*",
+    "@yiitap/shared": "workspace:*",
     "@yiitap/util-emoji": "workspace:*"
   }
 }

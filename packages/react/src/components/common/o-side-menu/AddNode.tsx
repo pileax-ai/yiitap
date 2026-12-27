@@ -4,7 +4,7 @@ import { OIcon } from '../../ui/OIcon'
 import { OPopover, type OPopoverHandle } from '../../ui/OPopover'
 import { OScrollArea } from '../OScrollArea'
 import AddNodeView from './AddNodeView'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './AddNode.scss'
 
 export interface AddNodeProps {

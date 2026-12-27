@@ -8,7 +8,7 @@ import Verifier from './Verifier'
 import useI18n from '../../../hooks/useI18n'
 import useEditorRefresh from '../../../hooks/useEditorRefresh'
 import { MasterKeys } from '../../../hooks/useEncryption'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './index.scss'
 
 export interface OEncryptedFormProps {

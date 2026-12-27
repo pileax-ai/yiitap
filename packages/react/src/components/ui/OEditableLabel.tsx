@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OEditableLabel.scss'
 
 export interface OEditableLabelProps {

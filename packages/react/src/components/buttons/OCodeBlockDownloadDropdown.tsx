@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import useI18n from '../../hooks/useI18n'
 import { OCommandBtn } from '../common/OCommandBtn'
 import { OIcon } from '../ui/OIcon'

@@ -19,11 +19,14 @@ import useAi from '../../hooks/useAi'
 import useI18n from '../../hooks/useI18n'
 import useNodeView from '../../hooks/useNodeView'
 import useTiptap from '../../hooks/useTiptap'
-import { AiBlocks } from '../../constants/block'
-import { Prompts } from '../../constants/ai'
-import { AiMessageChunks } from '../../constants/data'
-import { htmlToJSON, toJSON } from '../../utils/convert'
-import { cx } from '../../utils'
+import {
+  AiBlocks,
+  Prompts,
+  AiMessageChunks,
+  htmlToJSON,
+  toJSON,
+  cx,
+} from '@yiitap/shared'
 import './view.scss'
 
 export function View(props: ReactNodeViewProps) {

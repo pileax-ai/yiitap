@@ -2,7 +2,7 @@ import { computed, ref, inject, type Ref } from 'vue'
 import type { ChainedCommands, Editor, SingleCommands } from '@tiptap/core'
 import type { Level } from '@tiptap/extension-heading'
 import { InlinePlaceholderKey } from '@yiitap/extension-placeholder'
-import { EmptyDiagram } from '../constants/empty-block'
+import { EmptyDiagram } from '@yiitap/shared'
 
 export default function () {
   const isEditable = inject<Ref<boolean>>('isEditable', ref(true))

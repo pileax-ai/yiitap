@@ -5,7 +5,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OIcon } from './OIcon'
 import './OTextarea.scss'
 

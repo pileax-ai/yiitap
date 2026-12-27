@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OList.scss'
 
 export interface OListProps extends HTMLAttributes<HTMLUListElement> {

@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { cx } from '../utils/cx'
-import { convertShortcut } from '../utils/convert'
-import { reduceUrlMeta } from '../utils/embed'
+import { cx, convertShortcut, reduceUrlMeta } from '@yiitap/shared'
 
 describe('Sample Test Suite', () => {
   it('cx builds class names', () => {

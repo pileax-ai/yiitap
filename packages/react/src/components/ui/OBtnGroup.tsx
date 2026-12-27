@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OBtnGroup.scss'
 
 export interface OBtnGroupProps extends HTMLAttributes<HTMLDivElement> {

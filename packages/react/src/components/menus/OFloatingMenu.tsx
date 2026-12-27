@@ -9,11 +9,10 @@ import {
   type InlinePlaceholderMeta,
 } from '@yiitap/extension-placeholder'
 import { getComponent } from '../menu'
-import { DefaultFloating } from '../../constants/menu'
+import { DefaultFloating, cx } from '@yiitap/shared'
 import { ODivider } from '../ui/ODivider'
 import { OMenubarBtn } from '../common/OMenubarBtn'
 import useEditorRefresh from '../../hooks/useEditorRefresh'
-import { cx } from '../../utils'
 import './OFloatingMenu.scss'
 
 export interface OFloatingMenuProps {

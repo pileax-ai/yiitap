@@ -13,12 +13,10 @@ export type {
 
 // Yiitap
 export * from './components'
-export * from './constants'
+export * from '@yiitap/shared'
 export * from './context'
 export * from './extensions'
 export * from './hooks'
-export * from './utils'
-export * from './types/types'
 export * from '@yiitap/core'
 
 // Tiptap

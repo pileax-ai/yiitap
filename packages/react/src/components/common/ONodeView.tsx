@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { NodeViewWrapper } from '@tiptap/react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './ONodeView.scss'
 
 export interface ONodeViewProps {

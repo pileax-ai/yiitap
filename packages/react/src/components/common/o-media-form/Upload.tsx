@@ -1,7 +1,7 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { OIcon } from '../../ui/OIcon'
 import useI18n from '../../../hooks/useI18n'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './Upload.scss'
 
 export interface OMediaFormUploadProps {

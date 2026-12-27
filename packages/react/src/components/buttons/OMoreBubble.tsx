@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import type { Editor } from '@tiptap/core'
-import { cx } from '../../utils'
-import { MoreBubble } from '../../constants/menu'
+import { cx, MoreBubble } from '@yiitap/shared'
 import { getComponent } from '../menu'
 import { ODivider } from '../ui/ODivider'
 import { OIcon } from '../ui/OIcon'

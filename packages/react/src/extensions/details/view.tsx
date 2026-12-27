@@ -3,7 +3,7 @@ import type { ReactNodeViewProps } from '@tiptap/react'
 import { NodeViewContent } from '@tiptap/react'
 import { ONodeView } from '../../components/common/ONodeView'
 import { OIcon } from '../../components/ui/OIcon'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './view.scss'
 
 export function View(props: ReactNodeViewProps) {

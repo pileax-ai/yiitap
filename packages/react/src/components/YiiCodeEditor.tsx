@@ -16,7 +16,7 @@ import Document from '@tiptap/extension-document'
 import useI18n, { setLocale as setGlobalLocale } from '../hooks/useI18n'
 import { OCodeBlock, OShortcut, Markdown } from '../extensions'
 import { YiitapProvider } from '../context'
-import { cx } from '../utils'
+import { cx } from '@yiitap/shared'
 import './YiiCodeEditor.scss'
 
 export interface YiiCodeEditorProps {

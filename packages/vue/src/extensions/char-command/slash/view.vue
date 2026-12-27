@@ -53,8 +53,7 @@ import {
   OListItem,
   OScrollArea,
 } from '../../../components/index'
-import { BasicBlocks } from '../../../constants/block'
-import { isExtensionInstalled } from '../../../utils'
+import { BasicBlocks, isExtensionInstalled } from '@yiitap/shared'
 
 export default {
   props: {

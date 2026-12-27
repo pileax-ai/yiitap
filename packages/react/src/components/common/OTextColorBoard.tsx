@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import useI18n from '../../hooks/useI18n'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OBtn } from '../ui/OBtn'
 import { OPopover } from '../ui/OPopover'
 import { OTooltip } from '../ui/OTooltip'

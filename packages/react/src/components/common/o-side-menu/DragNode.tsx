@@ -4,9 +4,7 @@ import { OIcon } from '../../ui/OIcon'
 import { OPopover, type OPopoverHandle } from '../../ui/OPopover'
 import DragNodeView from './DragNodeView'
 import useTiptap from '../../../hooks/useTiptap'
-import { Blocks } from '../../../constants/block'
-import { BrandColor } from '../../../constants/brand-color'
-import { cx } from '../../../utils'
+import { Blocks, BrandColor, cx } from '@yiitap/shared'
 import './DragNode.scss'
 
 export interface DragNodeProps {

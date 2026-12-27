@@ -56,7 +56,7 @@ import {
   LinkBubble,
   TableBubble,
   TableLinkBubble,
-} from '../../constants/menu'
+} from '@yiitap/shared'
 import { ODivider, OMenubarBtn, OAiMenu, OInlineMathMenu } from '../index'
 import type { AiOptions } from '@yiitap/core'
 

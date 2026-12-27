@@ -6,7 +6,7 @@ import { OPopover, type OPopoverHandle } from '../ui/OPopover'
 import { OInput, type OInputHandle } from '../ui/OInput'
 import { OCommandBtn } from '../common/OCommandBtn'
 import { useI18n, useEditorRefresh } from '../../hooks'
-import { convertShortcut } from '../../utils'
+import { convertShortcut } from '@yiitap/shared'
 import './OFindMenu.scss'
 
 export interface OFindMenuProps {

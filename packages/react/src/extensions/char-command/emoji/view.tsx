@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './view.scss'
 
 export interface EmojiViewProps {

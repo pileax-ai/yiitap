@@ -133,7 +133,7 @@ import type { FindAndReplaceStorage } from '@tiptap/extension-find-and-replace'
 
 import { OCommandBtn, OInput, OPopover } from '../index'
 import { useI18n } from '../../hooks'
-import { convertShortcut } from '../../utils'
+import { convertShortcut } from '@yiitap/shared'
 
 const props = defineProps({
   editor: {

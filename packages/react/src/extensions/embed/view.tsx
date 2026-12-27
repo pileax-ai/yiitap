@@ -21,8 +21,7 @@ import useCommon from '../../hooks/useCommon'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
 import useEditorRefresh from '../../hooks/useEditorRefresh'
-import { reduceUrlMeta } from '../../utils/embed'
-import { cx } from '../../utils'
+import { reduceUrlMeta, cx } from '@yiitap/shared'
 import './view.scss'
 
 interface EmbedViewState {

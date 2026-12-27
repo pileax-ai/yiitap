@@ -6,7 +6,7 @@ import { OTooltip } from '../ui/OTooltip'
 import { OColorBoard } from './OColorBoard'
 import useI18n from '../../hooks/useI18n'
 import useTiptap from '../../hooks/useTiptap'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OTableCellBackground.scss'
 
 export interface OTableCellBackgroundProps {

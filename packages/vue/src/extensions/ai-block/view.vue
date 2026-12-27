@@ -143,9 +143,14 @@ import {
   OToast,
 } from '../../components'
 import { useAi, useI18n, useNodeView, useTheme, useTiptap } from '../../hooks'
-import { AiBlocks, getProviderProp, Prompts } from '../../constants'
-import { AiMessageChunks } from '../../constants/data'
-import { htmlToJSON, toJSON } from '../../utils/convert'
+import {
+  AiBlocks,
+  getProviderProp,
+  Prompts,
+  AiMessageChunks,
+  htmlToJSON,
+  toJSON,
+} from '@yiitap/shared'
 
 const props = defineProps(nodeViewProps)
 const { md } = useAi()

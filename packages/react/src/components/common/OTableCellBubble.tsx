@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { OCommandBtn } from './OCommandBtn'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OTableCellBubble.scss'
 
 export interface OTableCellBubbleProps {

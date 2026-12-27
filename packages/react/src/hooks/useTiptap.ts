@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import type { ChainedCommands, Editor, SingleCommands } from '@tiptap/core'
 import type { Level } from '@tiptap/extension-heading'
 import { InlinePlaceholderKey } from '@yiitap/extension-placeholder'
-import { EmptyDiagram } from '../constants/empty-block'
+import { EmptyDiagram } from '@yiitap/shared'
 import { YiitapContext } from '../context'
 
 export default function useTiptap() {

@@ -6,7 +6,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OScrollArea.scss'
 
 export interface OScrollAreaProps extends HTMLAttributes<HTMLDivElement> {

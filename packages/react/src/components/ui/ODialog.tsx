@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OBtn } from './OBtn'
 import './ODialog.scss'
 

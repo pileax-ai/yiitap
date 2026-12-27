@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './OTableGrid.scss'
 
 export interface OTableGridProps {

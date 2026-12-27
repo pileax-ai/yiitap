@@ -16,8 +16,8 @@ import { OEncryptedPassword } from '../../../components/common/OEncryptedPasswor
 import { OIconLabel } from '../../../components/ui/OIconLabel'
 import { OTextarea } from '../../../components/ui/OTextarea'
 import Toolbar from './toolbar'
-import type { DialogOption } from '../../../types/types'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
+import type { DialogOption } from '@yiitap/shared'
 import './view.scss'
 
 export function View(props: ReactNodeViewProps) {

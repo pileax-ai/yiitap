@@ -104,10 +104,9 @@ import {
   ODialog,
   ODiagramViewer,
 } from '../../components/index'
-import { Languages } from '../../constants/language'
-import { uuid } from '../../utils/uuid'
+import { Languages, uuid } from '@yiitap/shared'
+import type { DialogOption } from '@yiitap/shared'
 import { useCommon, useI18n, useTheme, useTiptap } from '../../hooks'
-import type { DialogOption } from '../../types/types'
 
 const props = defineProps(nodeViewProps)
 const { commonDownload } = useCommon()

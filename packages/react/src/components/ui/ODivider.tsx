@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './ODivider.scss'
 
 export interface ODividerProps extends HTMLAttributes<HTMLDivElement> {

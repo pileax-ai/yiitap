@@ -14,9 +14,7 @@ import { OScrollArea } from '../../../components/common/OScrollArea'
 import useI18n from '../../../hooks/useI18n'
 import useTiptap from '../../../hooks/useTiptap'
 import useEditorRefresh from '../../../hooks/useEditorRefresh'
-import { BasicBlocks } from '../../../constants/block'
-import { isExtensionInstalled } from '../../../utils'
-import { cx } from '../../../utils'
+import { BasicBlocks, isExtensionInstalled, cx } from '@yiitap/shared'
 import './view.scss'
 
 export interface SlashViewProps {

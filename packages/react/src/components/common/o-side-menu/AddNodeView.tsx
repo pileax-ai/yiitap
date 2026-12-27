@@ -6,14 +6,13 @@ import { OListItem } from '../../ui/OListItem'
 import { OMenubarBtn } from '../OMenubarBtn'
 import useI18n from '../../../hooks/useI18n'
 import useEditorRefresh from '../../../hooks/useEditorRefresh'
-import { isExtensionInstalled, cx } from '../../../utils'
 import {
+  isExtensionInstalled,
+  cx,
   DefaultBlockMenuOptions,
   BasicBlocks,
   CommonBlocks,
   AdvancedStyleBlocks,
-} from '../../../constants/block'
-import {
   EmptyAiBlock,
   EmptyAudio,
   EmptyBlockquote,
@@ -31,7 +30,7 @@ import {
   EmptyTaskItem,
   EmptyVideo,
   buildEmptyToggleBlock,
-} from '../../../constants/empty-block'
+} from '@yiitap/shared'
 import './AddNodeView.scss'
 
 export interface AddNodeViewProps {

@@ -17,7 +17,7 @@ import { OInput, type OInputHandle } from '../../../components/ui/OInput'
 import useI18n from '../../../hooks/useI18n'
 import { MasterKeys } from '../../../hooks/useEncryption'
 import useEditorRefresh from '../../../hooks/useEditorRefresh'
-import { cx } from '../../../utils'
+import { cx } from '@yiitap/shared'
 import './toolbar.scss'
 
 export interface ToolbarProps extends Partial<ReactNodeViewProps> {

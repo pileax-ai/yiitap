@@ -5,7 +5,7 @@ import {
   emojiGroupIcons,
 } from '@yiitap/util-emoji'
 import useI18n from '../../hooks/useI18n'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OIcon } from '../ui/OIcon'
 import { OInput } from '../ui/OInput'
 import { OTooltip } from '../ui/OTooltip'

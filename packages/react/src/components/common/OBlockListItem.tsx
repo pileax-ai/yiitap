@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react'
 import useI18n from '../../hooks/useI18n'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OIcon } from '../ui/OIcon'
 import { OListItem } from '../ui/OListItem'
 import './OBlockListItem.scss'

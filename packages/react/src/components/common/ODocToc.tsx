@@ -12,7 +12,7 @@ import { OPopover } from '../ui/OPopover'
 import { OScrollArea } from './OScrollArea'
 import useI18n from '../../hooks/useI18n'
 import useEditorRefresh from '../../hooks/useEditorRefresh'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import './ODocToc.scss'
 
 export interface ODocTocHeading {

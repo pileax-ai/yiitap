@@ -7,7 +7,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useCommon } from '../../hooks'
-import { cx } from '../../utils'
+import { cx } from '@yiitap/shared'
 import { OBtn } from './OBtn'
 import './OImageViewer.scss'
 

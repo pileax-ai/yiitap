@@ -1,10 +1,9 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { Editor } from '@tiptap/core'
 import { getComponent } from '../menu'
-import { DefaultMenu, TableMenu } from '../../constants/menu'
+import { DefaultMenu, TableMenu, cx } from '@yiitap/shared'
 import { ODivider } from '../ui/ODivider'
 import useEditorRefresh from '../../hooks/useEditorRefresh'
-import { cx } from '../../utils'
 import './OMainMenu.scss'
 
 export interface OMainMenuProps {

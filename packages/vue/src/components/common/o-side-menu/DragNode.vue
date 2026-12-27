@@ -32,8 +32,7 @@
 import { computed, ref, watch } from 'vue'
 import { nodeViewProps } from '@tiptap/vue-3'
 import useTiptap from '../../../hooks/useTiptap'
-import { Blocks } from '../../../constants/block'
-import { BrandColor } from '../../../constants/brand-color'
+import { Blocks, BrandColor } from '@yiitap/shared'
 import DragNodeView from './DragNodeView.vue'
 import { OBtn, OIcon, OPopover } from '../../index'
 

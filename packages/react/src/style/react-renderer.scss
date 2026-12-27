@@ -1,0 +1,15 @@
+// ---------------------------------------------------------------------------
+// React node view DOM adapters
+// ---------------------------------------------------------------------------
+// @tiptap/react wraps every node view in an extra `.react-renderer` element
+// and renders the content DOM inside a `[data-node-view-content-react]` element.
+// Making them transparent to layout keeps the rendered DOM structurally
+// equivalent to the Vue implementation (the node view wrapper participates in
+// the parent's layout, e.g. flex alignment of images inside paragraphs).
+.react-renderer:not(td):not(th) {
+  display: contents;
+}
+
+[data-node-view-content-react] {
+  display: contents;
+}
