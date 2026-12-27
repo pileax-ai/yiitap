@@ -31,6 +31,7 @@ import {
   type ExtensionsProp,
 } from '../extensions'
 import { YiitapProvider } from '../context'
+import { reactNodeViewEditorProps } from '../utils/editorProps'
 import './YiiEditor.scss'
 
 export interface SideMenuConfig {
@@ -230,6 +231,7 @@ export const YiiEditor = forwardRef<YiiEditorHandle, YiiEditorProps>(
       content: sanitizedContent,
       autofocus,
       extensions: customExtensions,
+      editorProps: reactNodeViewEditorProps,
       immediatelyRender: false,
       onCreate: ({ editor: ed }) => {
         if (ed !== editorInstanceRef.current) return

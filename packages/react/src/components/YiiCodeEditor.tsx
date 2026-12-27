@@ -17,6 +17,7 @@ import useI18n, { setLocale as setGlobalLocale } from '../hooks/useI18n'
 import { OCodeBlock, OShortcut, Markdown } from '../extensions'
 import { YiitapProvider } from '../context'
 import { cx } from '@yiitap/shared'
+import { reactNodeViewEditorProps } from '../utils/editorProps'
 import './YiiCodeEditor.scss'
 
 export interface YiiCodeEditorProps {
@@ -127,6 +128,7 @@ export const YiiCodeEditor = forwardRef<
     content,
     autofocus,
     extensions: buildExtensions(),
+    editorProps: reactNodeViewEditorProps,
     immediatelyRender: false,
     onCreate: ({ editor: ed }) => {
       if (ed !== editorInstanceRef.current) return
