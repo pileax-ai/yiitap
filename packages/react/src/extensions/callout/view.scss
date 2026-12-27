@@ -1,0 +1,61 @@
+.o-callout-view {
+  position: relative;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 4px 0;
+  background: var(--callout-back-color);
+  outline: solid 1px var(--callout-border-color);
+
+  .callout-container {
+    display: flex;
+
+    .o-popover {
+      height: 36px;
+    }
+  }
+
+  .callout-icon {
+    height: 36px;
+    width: 36px;
+    font-size: 28px;
+    text-align: center;
+    line-height: 36px;
+    color: black;
+    z-index: 2;
+    margin-right: 12px;
+
+    &:hover {
+      background: rgba(#000000, 0.1);
+      //background: red;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  }
+
+  .callout-content {
+    flex: 1 1 auto;
+  }
+}
+
+.o-callout-popover {
+  padding: 0 !important;
+  .callout-emoji {
+    .toolbar {
+      padding: 8px 8px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      //border-bottom: solid 1px var(--yii-border-color);
+
+      .o-btn {
+        padding: 4px 8px;
+        height: unset;
+      }
+    }
+  }
+}
+
+.o-callout-action {
+  border-radius: 4px;
+  padding: 4px;
+}

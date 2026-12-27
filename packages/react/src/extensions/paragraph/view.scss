@@ -1,0 +1,9 @@
+.o-paragraph-view {
+  position: relative;
+}
+
+.o-paragraph-view:has(.o-block-placeholder) {
+  p {
+    margin: 0;
+  }
+}

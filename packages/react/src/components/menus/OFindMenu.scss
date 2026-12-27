@@ -1,0 +1,96 @@
+.o-find-menu-wrapper {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+.o-find-menu {
+  border-radius: 8px;
+  background: var(--yii-tippy-popover-bg-color);
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+
+  .left {
+    display: flex;
+    align-items: stretch;
+
+    .o-btn {
+      padding: 0;
+      margin-right: 8px;
+      width: 24px;
+      height: 100%;
+    }
+  }
+
+  .right {
+    .search-item,
+    .replace-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .replace-item {
+      margin-top: 6px;
+    }
+
+    .o-input {
+      width: 280px;
+      height: 32px;
+
+      &-native {
+        padding: 0 4px;
+        background: var(--yii-active-bg-color);
+        &__prefix {
+          margin: 0;
+        }
+      }
+    }
+
+    .rules {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .result {
+      padding: 0 4px;
+      min-width: 60px;
+    }
+
+    .o-btn {
+      padding: 0;
+      width: 20px;
+      height: 20px;
+
+      &.active {
+        color: #ffffff;
+        background: var(--yii-brand-blue) !important;
+      }
+    }
+  }
+
+  .o-divider {
+    height: 24px;
+  }
+}
+
+.tiptap {
+  .find-and-replace-result {
+    background-color: unset !important;
+  }
+
+  .find-and-replace-result-current {
+    background-color: unset !important;
+  }
+
+  &.is-searching {
+    .find-and-replace-result {
+      background-color: rgb(255 225 0 / 0.4) !important;
+    }
+
+    .find-and-replace-result-current {
+      background-color: rgb(255 165 0 / 0.55) !important;
+    }
+  }
+}

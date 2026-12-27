@@ -1,0 +1,51 @@
+.o-slash-view {
+  border-radius: 8px;
+  width: 256px;
+  background: var(--yii-bg-color);
+  color: var(--yii-color);
+  font-size: 0.9rem;
+
+  .panel {
+    .o-tooltip {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+
+      .o-menubar-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+
+  .group {
+    font-size: 12px;
+    padding: 4px 0;
+  }
+
+  .item {
+    min-height: 40px !important;
+    text-align: left;
+    background: transparent;
+    border-radius: 3px;
+    padding: 4px 8px;
+
+    &.is-selected {
+      border-color: #000;
+    }
+  }
+
+  .view-emoji {
+    header {
+      padding: 4px 12px;
+      height: unset;
+    }
+  }
+}
+
+.slash-tippy {
+  .tippy-content {
+    border-radius: 8px;
+  }
+}

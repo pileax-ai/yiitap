@@ -1,0 +1,26 @@
+.o-table-cell-bubble {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+
+  .menus {
+    display: flex;
+    margin: 0 4px;
+    padding: 2px;
+    border-radius: 4px;
+
+    .o-command-btn {
+      width: 20px;
+      height: 20px;
+
+      .o-icon {
+        font-size: 14px;
+      }
+    }
+  }
+}

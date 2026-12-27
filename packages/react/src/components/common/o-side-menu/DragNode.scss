@@ -1,0 +1,12 @@
+.o-drag-btn {
+  display: flex;
+  width: 40px;
+  margin-left: 2px;
+  cursor: grab !important;
+
+  .o-node-btn {
+    width: unset !important;
+    padding: 5px 4px !important;
+    cursor: grab !important;
+  }
+}

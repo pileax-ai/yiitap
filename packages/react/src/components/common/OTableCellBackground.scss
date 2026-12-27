@@ -1,0 +1,17 @@
+.o-table-cell-background {
+  .o-command-btn {
+    width: 26px;
+
+    &.label {
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+
+      .indicator {
+        width: 14px;
+        height: 3px;
+        margin-top: -8px;
+      }
+    }
+  }
+}

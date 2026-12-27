@@ -37,6 +37,9 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
+      },
       globals: {
         // Common Node.js globals for Monorepo scripts
         process: 'readonly',

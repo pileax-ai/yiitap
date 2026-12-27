@@ -1,0 +1,20 @@
+.o-media-input {
+  min-width: 500px;
+  padding: 8px;
+
+  .o-media-title {
+    padding-bottom: 14px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+
+    .o-btn {
+      min-width: 120px;
+    }
+  }
+}

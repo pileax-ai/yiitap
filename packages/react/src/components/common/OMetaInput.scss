@@ -1,0 +1,30 @@
+.o-meta-input {
+  min-width: 500px;
+  padding: 8px;
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .title {
+      font-size: 1rem;
+    }
+  }
+
+  .fields {
+    padding: 14px 0;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 10px;
+
+    .o-btn {
+      min-width: 100px;
+    }
+  }
+}

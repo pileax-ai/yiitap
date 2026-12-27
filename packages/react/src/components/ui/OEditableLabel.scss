@@ -1,0 +1,21 @@
+.o-editable-label {
+  position: relative;
+  display: inline-flex;
+  cursor: text;
+  caret-color: var(--yii-brand-blue, #2172e0) !important;
+  white-space: pre-wrap;
+  word-break: break-all;
+
+  &:focus {
+    outline: none;
+  }
+
+  &[contenteditable='true']::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--yii-brand-blue, #2172e0) !important;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+}

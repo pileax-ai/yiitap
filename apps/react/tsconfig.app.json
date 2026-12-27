@@ -1,20 +1,27 @@
 {
-  "extends": "@vue/tsconfig/tsconfig.dom.json",
-  "include": ["src/env.d.ts", "src/**/*", "src/**/*.vue"],
-  "exclude": ["src/**/__tests__/*"],
+  "include": ["src/env.d.ts", "src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": ["node_modules", "dist"],
   "compilerOptions": {
-	// only uncomment if you encounter problems w. 3rd party libs
-	// See: https://github.com/vuejs/tsconfig?tab=readme-ov-file#migrating-from-typescript--50
-	// "resolvePackageJsonExports": false 
-    "composite": true,
-    "outDir": "dist",
-    "declaration": true,
-    "declarationDir": "types",
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolvePackageJsonExports": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "noEmit": true,
     "allowJs": true,
     "baseUrl": "./",
-    "rootDir": "src",
+    "types": ["vite/client"],
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@yiitap/react": ["../../packages/react/src/index.ts"]
     }
   }
 }

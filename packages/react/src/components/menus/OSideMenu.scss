@@ -1,0 +1,30 @@
+.side-menu {
+  .n-button:not(:first-child) {
+    margin-left: 2px;
+  }
+
+  .container {
+    display: flex;
+
+    &.collapsible {
+      margin-right: 18px;
+    }
+
+    .o-node-btn {
+      height: 26px;
+    }
+
+    .o-add-btn {
+      .n-button {
+        width: 26px;
+        padding: 0;
+      }
+    }
+
+    &:has(.selected) {
+      .o-add-btn {
+        display: none;
+      }
+    }
+  }
+}

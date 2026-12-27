@@ -1,0 +1,13 @@
+.o-more-bubble {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+
+  .n-button:not(:first-child) {
+    margin-left: 2px;
+  }
+}
+
+.o-more-bubble-popover {
+  padding: 0 !important;
+}

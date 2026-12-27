@@ -1,0 +1,74 @@
+.o-ai-block-view {
+  position: relative;
+  border-radius: 4px;
+  padding: 8px 8px;
+  margin: 8px -8px;
+
+  &.is-empty,
+  &:hover {
+    outline: solid 2px rgba(#9c27b0, 0.2);
+  }
+  &.has-focus {
+    outline: solid 2px rgba(#9c27b0, 0.5);
+  }
+
+  .block-container {
+    .o-popover {
+      width: 100%;
+    }
+
+    .o-icon {
+      color: rgba(#9c27b0, 0.5);
+    }
+
+    .o-input {
+      padding: 0 8px;
+      outline: none;
+      &:has(input:focus) {
+        background: transparent;
+        outline: none;
+      }
+    }
+  }
+
+  .block-content {
+    width: 100%;
+  }
+}
+
+.ai-block-popover {
+  .tippy-content {
+    .popover-content {
+      padding: 2px !important;
+    }
+
+    .o-scroll {
+      padding: 6px;
+      max-height: 400px !important;
+    }
+  }
+}
+
+.ai-block-update-popover {
+  .popover-content {
+    min-width: unset !important;
+    padding: 0 !important;
+
+    .o-btn-group {
+      .o-btn {
+        background: transparent;
+        height: 40px;
+        min-width: 40px;
+      }
+    }
+
+    .o-input {
+      width: 600px;
+      outline: none;
+
+      &:has(input:focus) {
+        background: transparent;
+      }
+    }
+  }
+}

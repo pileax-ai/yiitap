@@ -1,0 +1,17 @@
+.o-text-color-dropdown {
+  &:hover {
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .o-command-btn {
+    width: 26px;
+
+    &.label {
+      .n-button__content {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+  }
+}

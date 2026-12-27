@@ -1,0 +1,54 @@
+.o-ai-menu {
+  .ai-io-panel {
+    width: 445px;
+    .o-input {
+      outline: none;
+
+      &:has(input:focus) {
+        background: transparent;
+      }
+    }
+  }
+}
+
+.ai-menu-popover {
+  .tippy-content {
+    min-width: 280px !important;
+    max-width: 640px !important;
+
+    .popover-content {
+      padding: 2px !important;
+    }
+
+    .o-scroll-area {
+      padding: 6px;
+    }
+
+    .view-output {
+      width: 600px;
+      padding: 2px;
+      text-align: justify;
+      .action-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 4px;
+      }
+
+      .action-container {
+        padding: 6px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        .o-btn {
+          height: 30px;
+          //padding: 8px 12px;
+          margin-left: 4px;
+          background: var(--yii-active-bg-color);
+        }
+      }
+    }
+  }
+}

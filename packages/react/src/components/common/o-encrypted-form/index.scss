@@ -1,0 +1,64 @@
+.popover-content:has(.o-encrypted-form) {
+  padding: 8px 0 !important;
+}
+
+.o-encrypted-form {
+  min-width: 500px;
+
+  .tab-container {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: solid 1px var(--yii-border-color);
+    padding: 0 16px;
+
+    .tabs {
+      display: flex;
+    }
+
+    .tab {
+      color: var(--yii-tips-color);
+      padding: 4px 4px;
+      margin-right: 4px;
+      min-width: 56px;
+      text-align: center;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--yii-color);
+      }
+
+      &.active {
+        color: var(--yii-color);
+        border-bottom: solid 2px var(--yii-color);
+      }
+    }
+
+    .type {
+      padding: 0 6px;
+      margin-top: 2px;
+      color: var(--yii-tips-color);
+      background: var(--yii-active-bg-color);
+      border-radius: 2px;
+    }
+  }
+
+  .tab-panels {
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .o-media-title {
+    padding-bottom: 14px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+
+    .o-btn {
+      min-width: 120px;
+    }
+  }
+}

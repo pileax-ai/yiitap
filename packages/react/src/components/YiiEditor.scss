@@ -1,0 +1,9 @@
+@use '../style/variables';
+@use '../style/app';
+@use '../style/tippy';
+@use '../style/tiptap';
+@use '../style/yiitap';
+@import '../../../icon/dist/yiitap-icon.css';
+@import '@yiitap/extension-multi-column/dist/style.css';
+@import '@yiitap/extension-toggle-block/dist/style.css';
+@import '@yiitap/extension-collapsible-heading/dist/style.css';

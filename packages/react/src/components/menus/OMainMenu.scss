@@ -1,0 +1,21 @@
+.o-main-menu {
+  height: 30px;
+
+  .o-simple-command-btn:not(:first-child) {
+    margin-left: 2px;
+  }
+
+  .o-button-group:not(:first-child) {
+    margin-left: 2px;
+  }
+
+  .left {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .o-divider {
+    height: 24px;
+  }
+}

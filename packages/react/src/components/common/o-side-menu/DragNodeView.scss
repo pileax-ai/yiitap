@@ -1,0 +1,43 @@
+.o-drag-node-view {
+  border-radius: 4px;
+  width: 232px;
+  font-size: 0.9rem;
+
+  .panel {
+    padding: 0 8px;
+
+    .o-tooltip {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+
+      .o-menubar-btn {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  }
+
+  .group {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .item {
+    min-height: 40px !important;
+    text-align: left;
+    background: transparent;
+    border-radius: 3px;
+    padding: 4px 8px;
+    text-transform: unset;
+
+    &.is-selected {
+      border-color: #000;
+    }
+
+    .suffix {
+      font-size: 10px;
+    }
+  }
+}

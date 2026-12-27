@@ -1,0 +1,74 @@
+.o-emoji-select {
+  position: relative;
+  width: 400px;
+
+  .search {
+    padding: 8px 8px 0 8px;
+
+    .o-input {
+      padding: 0 4px;
+    }
+  }
+
+  .groups {
+    max-height: 344px !important;
+    scrollbar-width: none;
+    padding: 8px;
+  }
+
+  .groups-empty {
+    padding: 16px 0;
+    text-align: center;
+    color: var(--yii-tips-color) !important;
+  }
+
+  .group {
+    header {
+      color: var(--yii-tips-color) !important;
+      margin: 8px 0;
+    }
+  }
+
+  .group-empty {
+    display: none;
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
+    line-height: 1;
+    border-radius: 4px;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    &:hover,
+    &.active {
+      background: var(--yii-hover-bg-color) !important;
+    }
+  }
+
+  .group-icons {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-top: solid 1px var(--yii-border-color);
+
+    .item {
+      margin-right: 4px;
+    }
+
+    .o-icon {
+      font-size: 24px;
+      color: var(--yii-tips-color) !important;
+    }
+  }
+}

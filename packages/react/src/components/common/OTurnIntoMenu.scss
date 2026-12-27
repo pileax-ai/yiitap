@@ -1,0 +1,17 @@
+.o-turn-into-menu {
+  padding-inline-start: 0 !important;
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+
+  .o-list-item__suffix {
+    display: flex;
+  }
+
+  .item {
+    .suffix {
+      display: flex;
+      flex-wrap: nowrap;
+      font-size: 10px;
+    }
+  }
+}

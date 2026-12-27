@@ -1,0 +1,52 @@
+.o-block-math-view {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  width: 100%;
+
+  &:hover {
+    background: var(--yii-hover-bg-color);
+    border-radius: 4px;
+  }
+
+  &.init {
+    width: calc(100% - 1px); // 1px for cursor
+  }
+
+  .block-math-container {
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+
+    .katex-container {
+      margin: 1rem 0;
+      text-align: center;
+    }
+  }
+}
+
+.o-block-math-editor {
+  min-width: 480px !important;
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .o-textarea {
+    outline: none !important;
+
+    &__prefix {
+      display: none;
+    }
+
+    &:has(textarea:focus) {
+      background: rgba(0, 0, 0, 0.02) !important;
+      border-radius: 4px;
+    }
+
+    textarea {
+      min-height: calc(1.5em * 4);
+    }
+  }
+}
