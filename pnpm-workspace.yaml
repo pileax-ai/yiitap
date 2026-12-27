@@ -4,3 +4,9 @@ packages:
   - 'packages/*'
   - 'packages/extensions/*'
   - 'packages/utils/*'
+
+tasks:
+  build:
+    dependsOn: ['^build']
+  test-ci:
+    dependsOn: ['^build']
