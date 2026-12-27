@@ -135,11 +135,7 @@ export function OColorBoard({
   }
 
   return (
-    <section
-      className={cx('o-color-board', className)}
-      style={style}
-      {...rest}
-    >
+    <section className={cx('o-color-board', className)} style={style} {...rest}>
       {!defaultDisabled ? (
         <div
           className="default-color"

@@ -5,8 +5,10 @@ import { OIcon } from '../ui/OIcon'
 import { OListItem } from '../ui/OListItem'
 import './OBlockListItem.scss'
 
-export interface OBlockListItemProps
-  extends Omit<HTMLAttributes<HTMLLIElement>, 'onSelect'> {
+export interface OBlockListItemProps extends Omit<
+  HTMLAttributes<HTMLLIElement>,
+  'onSelect'
+> {
   item: BlockOption
   clickable?: boolean
   onSelect?: (item?: any) => void

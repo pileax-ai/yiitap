@@ -11,11 +11,7 @@ export interface OAlignGroupProps extends HTMLAttributes<HTMLDivElement> {
   editor?: Editor
 }
 
-export function OAlignGroup({
-  editor,
-  className,
-  ...rest
-}: OAlignGroupProps) {
+export function OAlignGroup({ editor, className, ...rest }: OAlignGroupProps) {
   const { tr } = useI18n()
   const { run } = useTiptap()
   useEditorRefresh(editor)

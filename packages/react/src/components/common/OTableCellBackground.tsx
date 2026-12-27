@@ -55,10 +55,7 @@ export function OTableCellBackground({
                 }}
               >
                 <OIcon name="crop_16_9" className="arrow" />
-                <div
-                  className="indicator"
-                  style={{ background: color }}
-                ></div>
+                <div className="indicator" style={{ background: color }}></div>
               </div>
               <div className="o-command-btn">
                 <OIcon name="arrow_drop_down" />

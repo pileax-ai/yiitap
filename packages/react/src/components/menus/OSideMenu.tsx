@@ -118,9 +118,7 @@ export function OSideMenu({
         tippyOptions={tippyOptions}
       >
         <section className={cx('container', { collapsible })}>
-          {node && (
-            <AddNode {...nodeProps} addMenuOptions={addMenuOptions} />
-          )}
+          {node && <AddNode {...nodeProps} addMenuOptions={addMenuOptions} />}
           {node && (
             <DragNode
               {...nodeProps}

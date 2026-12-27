@@ -8,11 +8,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  Editor,
-  type FocusPosition,
-  type JSONContent,
-} from '@tiptap/core'
+import { Editor, type FocusPosition, type JSONContent } from '@tiptap/core'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Document from '@tiptap/extension-document'
@@ -90,6 +86,7 @@ export const YiiCodeEditor = forwardRef<
   const [isEditable, setIsEditable] = useState(editable)
   const [localeAlt, setLocaleAlt] = useState(locale)
   const readyRef = useRef(false)
+  const editorInstanceRef = useRef<Editor | null>(null)
 
   function buildExtensions() {
     const extensions: any[] = []
@@ -123,17 +120,21 @@ export const YiiCodeEditor = forwardRef<
     return extensions
   }
 
+  // See the note in YiiEditor: `immediatelyRender: false` avoids a throwaway
+  // duplicate editor instance under React StrictMode.
   const editor = useEditor({
     editable,
     content,
     autofocus,
     extensions: buildExtensions(),
-    immediatelyRender: typeof window !== 'undefined',
-    onCreate: () => {
+    immediatelyRender: false,
+    onCreate: ({ editor: ed }) => {
+      if (ed !== editorInstanceRef.current) return
       readyRef.current = true
-      onCreate?.(editorRef.current)
+      onCreate?.(ed)
     },
     onUpdate: ({ editor: ed }: any) => {
+      if (ed !== editorInstanceRef.current) return
       if (!readyRef.current) return
 
       const codeJson = ed.getJSON().content[0] as JSONContent
@@ -146,12 +147,11 @@ export const YiiCodeEditor = forwardRef<
       onUpdate?.({ editor: ed, language, code: code as string })
     },
     onTransaction: ({ editor: ed, transaction }) => {
+      if (ed !== editorInstanceRef.current) return
       onTransaction?.({ editor: ed, transaction })
     },
   }) as Editor | null
-
-  const editorRef = useRef<Editor | null>(editor)
-  editorRef.current = editor
+  editorInstanceRef.current = editor
 
   useEffect(() => {
     setDarkModeAlt(darkMode)

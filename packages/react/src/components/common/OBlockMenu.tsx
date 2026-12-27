@@ -51,7 +51,14 @@ export function OBlockMenu(props: OBlockMenuProps) {
   const { tr } = useI18n()
   const { run, inferNodeType } = useTiptap()
 
-  const menuProps = { ...rest, editor, node, updateAttributes, colorful, showGroup }
+  const menuProps = {
+    ...rest,
+    editor,
+    node,
+    updateAttributes,
+    colorful,
+    showGroup,
+  }
 
   const nodeType = inferNodeType(node)
 
@@ -64,11 +71,7 @@ export function OBlockMenu(props: OBlockMenuProps) {
       }
     }
 
-    return (
-      tr(`label.${nodeType}`) ||
-      tr(`editor.${nodeType}`) ||
-      nodeType
-    )
+    return tr(`label.${nodeType}`) || tr(`editor.${nodeType}`) || nodeType
   })()
 
   const isStyleType =
@@ -211,9 +214,7 @@ export function OBlockMenu(props: OBlockMenuProps) {
                           color={colorful ? item.color : ''}
                         />
                       }
-                      suffix={
-                        <OIcon name="navigate_next" className="o-tips" />
-                      }
+                      suffix={<OIcon name="navigate_next" className="o-tips" />}
                     >
                       {tr(item.label)}
                     </OListItem>

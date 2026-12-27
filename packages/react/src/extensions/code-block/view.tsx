@@ -77,8 +77,7 @@ export function View(props: ReactNodeViewProps) {
 
   const canPreview = language === 'mermaid'
 
-  const codeView =
-    language === 'mermaid' ? (isEditable ? view : 'preview') : ''
+  const codeView = language === 'mermaid' ? (isEditable ? view : 'preview') : ''
 
   function onSelectLanguage(value: string) {
     updateAttributes({ language: value })
@@ -224,7 +223,6 @@ export function View(props: ReactNodeViewProps) {
       oldView.current = oldValue
       setPreview('mermaid')
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [codeView])
 
   useEffect(() => {
@@ -306,9 +304,7 @@ export function View(props: ReactNodeViewProps) {
       </div>
       <ODialog
         show={dialogOptions.show}
-        onShowChange={(show) =>
-          setDialogOptions((prev) => ({ ...prev, show }))
-        }
+        onShowChange={(show) => setDialogOptions((prev) => ({ ...prev, show }))}
         fullscreen={dialogOptions.fullscreen}
         title={tr('label.preview')}
         onClose={onDialogClose}

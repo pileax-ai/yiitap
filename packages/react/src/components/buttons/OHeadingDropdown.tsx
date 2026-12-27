@@ -17,10 +17,7 @@ export interface OHeadingDropdownProps {
   className?: string
 }
 
-export function OHeadingDropdown({
-  editor,
-  className,
-}: OHeadingDropdownProps) {
+export function OHeadingDropdown({ editor, className }: OHeadingDropdownProps) {
   const { tr } = useI18n()
   const { run } = useTiptap()
   useEditorRefresh(editor)

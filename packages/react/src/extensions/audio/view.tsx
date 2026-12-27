@@ -116,8 +116,7 @@ export function View(props: ReactNodeViewProps) {
           ) : (
             <div className="audio-container">
               {isEditable && (
-                <OBlockToolbar {...props} onAction={onAction}>
-                </OBlockToolbar>
+                <OBlockToolbar {...props} onAction={onAction}></OBlockToolbar>
               )}
               <audio {...node.attrs} draggable="true" data-drag-handle controls>
                 <source {...node.attrs} />

@@ -10,11 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import {
-  Editor,
-  type FocusPosition,
-  type JSONContent,
-} from '@tiptap/core'
+import { Editor, type FocusPosition, type JSONContent } from '@tiptap/core'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Document from '@tiptap/extension-document'
@@ -209,6 +205,7 @@ export const YiiEditor = forwardRef<YiiEditorHandle, YiiEditorProps>(
       aiOptions
     )
     const readyRef = useRef(false)
+    const editorInstanceRef = useRef<Editor | null>(null)
 
     const customExtensions = useMemo(() => {
       return buildExtensions()
@@ -223,24 +220,34 @@ export const YiiEditor = forwardRef<YiiEditorHandle, YiiEditorProps>(
       return value
     }, [content, customExtensions])
 
+    // NOTE: `immediatelyRender: false` is required for React StrictMode.
+    // With `immediatelyRender: true`, @tiptap/react creates a second editor
+    // instance during the StrictMode double render and destroys it afterwards.
+    // Both instances emit `create`, so consumers listening to `onCreate` could
+    // end up with the destroyed instance (dead toolbar buttons, no active
+    // state). Callbacks are also filtered by the live instance as a safeguard.
     const editor = useEditor({
       editable,
       content: sanitizedContent,
       autofocus,
       extensions: customExtensions,
-      immediatelyRender: typeof window !== 'undefined',
+      immediatelyRender: false,
       onCreate: ({ editor: ed }) => {
+        if (ed !== editorInstanceRef.current) return
         readyRef.current = true
         onCreate?.(ed)
       },
       onUpdate: ({ editor: ed }) => {
+        if (ed !== editorInstanceRef.current) return
         if (!readyRef.current) return
         onUpdate?.({ editor: ed })
       },
       onTransaction: ({ editor: ed, transaction }) => {
+        if (ed !== editorInstanceRef.current) return
         onTransaction?.({ editor: ed, transaction })
       },
     }) as Editor | null
+    editorInstanceRef.current = editor
 
     useEffect(() => {
       setDarkModeAlt(darkMode)

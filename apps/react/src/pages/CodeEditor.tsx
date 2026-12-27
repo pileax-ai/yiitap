@@ -160,14 +160,21 @@ export default function CodeEditor() {
             </div>
             <div className="title">Yiitap Code</div>
             <div className="version">
-              <VersionBadge package="@yiitap/react" version={reactPkg.version} />
+              <VersionBadge
+                package="@yiitap/react"
+                version={reactPkg.version}
+              />
             </div>
           </section>
           <section className="actions">
             <button type="button" className="icon-button" onClick={onGithub}>
               <OIcon name="github" />
             </button>
-            <button type="button" className="icon-button" onClick={onToggleDrawer}>
+            <button
+              type="button"
+              className="icon-button"
+              onClick={onToggleDrawer}
+            >
               <OIcon name="settings" />
             </button>
           </section>

@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { NodeViewContent, NodeViewWrapper, type ReactNodeViewProps } from '@tiptap/react'
+import {
+  NodeViewContent,
+  NodeViewWrapper,
+  type ReactNodeViewProps,
+} from '@tiptap/react'
 import type { ChatMessage } from '@yiitap/core'
 import { OBlockList } from '../../components/common/OBlockList'
 import { OBlockMenu } from '../../components/common/OBlockMenu'
@@ -369,9 +373,7 @@ export function View(props: ReactNodeViewProps) {
                     <div data-tippy-role="tooltip">
                       <OBtn icon="auto_awesome" onClick={() => onUpdate()}>
                         <span className="label">
-                          {tr('label.generatedBy')}
-                          {' '}
-                          {aiProvider || 'AI'}
+                          {tr('label.generatedBy')} {aiProvider || 'AI'}
                         </span>
                       </OBtn>
                     </div>

@@ -37,9 +37,7 @@ export function AddNode(props: AddNodeProps) {
     return typeof getPos === 'function' ? getPos() : 0
   }
 
-  const newPos = isEmpty
-    ? getPosValue()
-    : getPosValue() + (node?.nodeSize ?? 0)
+  const newPos = isEmpty ? getPosValue() : getPosValue() + (node?.nodeSize ?? 0)
 
   function onShow(value: boolean) {
     setSelected(value)
@@ -99,11 +97,7 @@ export function AddNode(props: AddNodeProps) {
       onShowChange={onShow}
       trigger={
         <div className={cx('o-add-btn', { 'is-selected': selected })}>
-          <OBtn
-            type="tertiary"
-            className="o-node-btn"
-            onClick={() => onAdd()}
-          >
+          <OBtn type="tertiary" className="o-node-btn" onClick={() => onAdd()}>
             <OIcon name="add" small />
           </OBtn>
         </div>

@@ -14,8 +14,10 @@ export interface OTextareaHandle {
   focus: () => void
 }
 
-export interface OTextareaProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'onFocus' | 'onBlur' | 'prefix'> {
+export interface OTextareaProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'onFocus' | 'onBlur' | 'prefix'
+> {
   value?: string
   placeholder?: string
   autocomplete?: string

@@ -147,16 +147,11 @@ export function View(props: ReactNodeViewProps) {
   return (
     <NodeViewWrapper
       as="div"
-      className={cx(
-        'o-node-view',
-        'o-encrypted-block-view',
-        'has-toolbar',
-        {
-          'show-toolbar': toolbarShown,
-          readonly: !editor?.isEditable,
-          init: !ciphertext,
-        }
-      )}
+      className={cx('o-node-view', 'o-encrypted-block-view', 'has-toolbar', {
+        'show-toolbar': toolbarShown,
+        readonly: !editor?.isEditable,
+        init: !ciphertext,
+      })}
       data-id={node?.attrs?.id}
       onContextMenu={(e) => {
         e.preventDefault()
@@ -224,9 +219,7 @@ export function View(props: ReactNodeViewProps) {
 
       <ODialog
         show={dialogOptions.show}
-        onShowChange={(show) =>
-          setDialogOptions((prev) => ({ ...prev, show }))
-        }
+        onShowChange={(show) => setDialogOptions((prev) => ({ ...prev, show }))}
         fullscreen={dialogOptions.fullscreen}
         title={tr('editor.encryptedBlock')}
         dialogClass="encrypted-block-dialog small"

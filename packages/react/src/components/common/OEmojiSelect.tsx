@@ -277,9 +277,7 @@ export function OEmojiSelect({
                     display: group.emojis?.length ? undefined : 'none',
                   }}
                 >
-                  <OIcon
-                    name={(emojiGroupIcons as Indexable)[group.slug]}
-                  />
+                  <OIcon name={(emojiGroupIcons as Indexable)[group.slug]} />
                 </div>
               }
             >

@@ -8,6 +8,7 @@ import {
   useRef,
   type ReactNode,
 } from 'react'
+import { createPortal } from 'react-dom'
 import tippy, { type Instance, type Placement, type Props } from 'tippy.js'
 import 'tippy.js/animations/scale.css'
 import 'tippy.js/animations/shift-away.css'
@@ -75,8 +76,20 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
     const { theme } = useTheme()
 
     const triggerRef = useRef<HTMLDivElement | null>(null)
-    const contentRef = useRef<HTMLDivElement | null>(null)
     const instanceRef = useRef<Instance<Props> | null>(null)
+
+    // The popover content is rendered into an imperatively created element
+    // that tippy.js moves into its popper (appended to <body>). Using a portal
+    // keeps React's synthetic events working: React attaches its event
+    // listeners to portal containers, so clicks inside the popover are still
+    // dispatched after the element leaves the React root.
+    const contentElRef = useRef<HTMLDivElement | null>(null)
+    if (typeof document !== 'undefined' && !contentElRef.current) {
+      contentElRef.current = document.createElement('div')
+    }
+    if (contentElRef.current) {
+      contentElRef.current.className = cx('popover-content', contentClass)
+    }
 
     const latestRef = useRef({
       event,
@@ -85,7 +98,13 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
       onClickOutside,
       theme,
     })
-    latestRef.current = { event, tippyClass, onShowChange, onClickOutside, theme }
+    latestRef.current = {
+      event,
+      tippyClass,
+      onShowChange,
+      onClickOutside,
+      theme,
+    }
 
     function getReferenceClientRect() {
       const event = latestRef.current.event
@@ -133,7 +152,7 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
         appendTo: () => document.body,
         animation: 'shift-away', // perspective, scale, shift-away
         arrow,
-        content: contentRef.current ?? undefined,
+        content: contentElRef.current ?? undefined,
         duration,
         delay,
         interactive: true,
@@ -142,9 +161,7 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
         trigger: triggerMode,
         theme: latestRef.current.theme,
         onShow: (inst) => {
-          inst.popper.classList.add(
-            latestRef.current.tippyClass || 'tippy'
-          )
+          inst.popper.classList.add(latestRef.current.tippyClass || 'tippy')
           latestRef.current.onShowChange?.(true)
         },
         onHide: () => {
@@ -178,11 +195,9 @@ export const OPopover = forwardRef<OPopoverHandle, OPopoverProps>(
         className={cx('o-popover', className)}
       >
         {trigger}
-        {!disable && (
-          <div ref={contentRef} className={cx('popover-content', contentClass)}>
-            {children}
-          </div>
-        )}
+        {!disable &&
+          contentElRef.current &&
+          createPortal(children, contentElRef.current)}
       </div>
     )
   }

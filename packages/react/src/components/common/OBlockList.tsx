@@ -1,4 +1,10 @@
-import { Fragment, useEffect, useRef, useState, type HTMLAttributes } from 'react'
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type HTMLAttributes,
+} from 'react'
 import useI18n from '../../hooks/useI18n'
 import { cx } from '../../utils'
 import { ODivider } from '../ui/ODivider'
@@ -8,8 +14,10 @@ import { OBlockListItem } from './OBlockListItem'
 import { OScrollArea } from './OScrollArea'
 import './OBlockList.scss'
 
-export interface OBlockListProps
-  extends Omit<HTMLAttributes<HTMLUListElement>, 'onSelect'> {
+export interface OBlockListProps extends Omit<
+  HTMLAttributes<HTMLUListElement>,
+  'onSelect'
+> {
   items: BlockOption[]
   useKeyboard?: boolean
   onSelect?: (item: Indexable, child?: Indexable) => void
@@ -56,10 +64,7 @@ export function OBlockList({
   }
 
   function enterHandler() {
-    onClick(
-      items[selectedIndexRef.current],
-      selectedIndexRef.current
-    )
+    onClick(items[selectedIndexRef.current], selectedIndexRef.current)
   }
 
   function onKeydown(event: KeyboardEvent) {

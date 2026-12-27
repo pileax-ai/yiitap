@@ -38,10 +38,7 @@ export function DragNodeView(props: DragNodeViewProps) {
   const isStyleType = StyleBlocks.find((e) => e.value === nodeType)
 
   function isActive(item: Indexable) {
-    return (
-      item.value === nodeType &&
-      editor?.isActive(nodeType, item.options)
-    )
+    return item.value === nodeType && editor?.isActive(nodeType, item.options)
   }
 
   function handleAction(item: Indexable) {
@@ -59,10 +56,7 @@ export function DragNodeView(props: DragNodeViewProps) {
 
   function runCommand(item: Indexable) {
     const pos = typeof getPos === 'function' ? getPos() : 0
-    if (
-      item.value === nodeType &&
-      unliftBlocks.indexOf(nodeType) < 0
-    ) {
+    if (item.value === nodeType && unliftBlocks.indexOf(nodeType) < 0) {
       editor?.isActive(nodeType)
       editor?.commands.lift(nodeType)
       return
@@ -80,7 +74,6 @@ export function DragNodeView(props: DragNodeViewProps) {
     <section className={cx('o-drag-node-view', className)}>
       {view === 'main' ? (
         <section className="view-main">
-
           <OBlockMenu
             {...viewProps}
             colorful

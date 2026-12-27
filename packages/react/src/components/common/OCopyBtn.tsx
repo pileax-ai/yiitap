@@ -23,11 +23,7 @@ export function OCopyBtn({ text = '' }: OCopyBtnProps) {
   }
 
   return (
-    <OCommonBtn
-      icon={copyIcon}
-      tooltip={tr('label.copy')}
-      onClick={onClick}
-    />
+    <OCommonBtn icon={copyIcon} tooltip={tr('label.copy')} onClick={onClick} />
   )
 }
 

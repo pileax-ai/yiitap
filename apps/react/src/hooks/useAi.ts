@@ -9,7 +9,9 @@ export const defaultAiOption: AiOption = {
 }
 
 export default function useAi() {
-  const [aiOption, setAiOption] = useState<AiOption>(() => ({ ...defaultAiOption }))
+  const [aiOption, setAiOption] = useState<AiOption>(() => ({
+    ...defaultAiOption,
+  }))
   const sdkRef = useRef<OpenAI | null>(null)
 
   useEffect(() => {

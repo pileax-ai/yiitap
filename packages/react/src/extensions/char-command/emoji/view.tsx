@@ -1,9 +1,4 @@
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useState,
-} from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useState } from 'react'
 import { cx } from '../../../utils'
 import './view.scss'
 
@@ -79,7 +74,10 @@ export const View = forwardRef<EmojiViewHandle, EmojiViewProps>(
             onClick={() => selectItem(index)}
           >
             {item.fallbackImage ? (
-              <img src={item.fallbackImage} style={{ verticalAlign: 'middle' }} />
+              <img
+                src={item.fallbackImage}
+                style={{ verticalAlign: 'middle' }}
+              />
             ) : (
               item.emoji
             )}

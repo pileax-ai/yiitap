@@ -81,8 +81,11 @@ export function View(props: ReactNodeViewProps) {
                       key={index}
                       onClick={() => runCommand(item.value)}
                       prefix={
-                      <OIcon name={item.icon} className={(item as any).class} />
-                    }
+                        <OIcon
+                          name={item.icon}
+                          className={(item as any).class}
+                        />
+                      }
                     >
                       {item.label}
                     </OListItem>

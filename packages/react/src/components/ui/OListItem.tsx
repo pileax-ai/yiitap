@@ -2,7 +2,10 @@ import type { HTMLAttributes, ReactNode } from 'react'
 import { cx } from '../../utils'
 import './OListItem.scss'
 
-export interface OListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'prefix'> {
+export interface OListItemProps extends Omit<
+  HTMLAttributes<HTMLLIElement>,
+  'prefix'
+> {
   hoverable?: boolean
   prefix?: ReactNode
   suffix?: ReactNode

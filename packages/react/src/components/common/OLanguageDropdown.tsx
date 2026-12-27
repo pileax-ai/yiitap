@@ -134,9 +134,7 @@ export function OLanguageDropdown({
       onShowChange={onShow}
       trigger={
         <OBtn className="o-dropdown-btn">
-          <span className="selected-language">
-            {selectedOption?.label}
-          </span>
+          <span className="selected-language">{selectedOption?.label}</span>
           <OIcon name="arrow_drop_down" className="arrow" />
         </OBtn>
       }

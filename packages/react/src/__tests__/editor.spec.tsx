@@ -134,7 +134,12 @@ describe('YiiCodeEditor', () => {
     const ref = createRef<YiiCodeEditorHandle>()
 
     await act(async () => {
-      root.render(<YiiCodeEditor ref={ref} content="<pre><code>const a = 1</code></pre>" />)
+      root.render(
+        <YiiCodeEditor
+          ref={ref}
+          content="<pre><code>const a = 1</code></pre>"
+        />
+      )
     })
 
     expect(ref.current?.editor).toBeTruthy()

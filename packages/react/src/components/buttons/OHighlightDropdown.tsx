@@ -54,10 +54,7 @@ export function OHighlightDropdown({
                   onSelectCurrent()
                 }}
               >
-                <div
-                  className="indicator"
-                  style={{ background: color }}
-                ></div>
+                <div className="indicator" style={{ background: color }}></div>
               </OBtn>
               <OBtn icon="arrow_drop_down" className="o-command-btn" />
             </div>

@@ -55,18 +55,11 @@ export function OTurnIntoMenu({
       }
     }
 
-    return (
-      tr(`label.${nodeType}`) ||
-      tr(`editor.${nodeType}`) ||
-      nodeType
-    )
+    return tr(`label.${nodeType}`) || tr(`editor.${nodeType}`) || nodeType
   })()
 
   function isActive(item: Indexable) {
-    return (
-      item.value === nodeType &&
-      editor?.isActive(nodeType, item.options)
-    )
+    return item.value === nodeType && editor?.isActive(nodeType, item.options)
   }
 
   function onAction(item: Indexable) {

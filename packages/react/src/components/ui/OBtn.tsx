@@ -3,8 +3,10 @@ import { cx, type ClassValue } from '../../utils'
 import { OIcon } from './OIcon'
 import './OBtn.scss'
 
-export interface OBtnProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+export interface OBtnProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'type'
+> {
   icon?: string
   iconClass?: ClassValue
   label?: string

@@ -94,7 +94,6 @@ export default function useTable(options: UseTableOptions = {}) {
     }
   }
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const cellInfo = useMemo(computeCellInfo, [editor, getPos])
 
   function selectColumn() {

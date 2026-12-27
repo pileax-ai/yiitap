@@ -67,8 +67,7 @@ export function OFloatingMenu({
   const dynamicMenu: any[] = menu.length > 0 ? menu : DefaultFloating
 
   const pluginState = InlinePlaceholderKey.getState(editor.state) as
-    | { active: InlinePlaceholderMeta | null }
-    | undefined
+    { active: InlinePlaceholderMeta | null } | undefined
   const isInlinePlaceholderActive = !!pluginState?.active
 
   if (!editor || isInlinePlaceholderActive) return null
@@ -77,9 +76,7 @@ export function OFloatingMenu({
     <section className={className}>
       <FloatingMenu editor={editor} options={options}>
         <section className={cx('tiptap-toolbar', menuClass)}>
-          {showBack && (
-            <OMenubarBtn icon="arrow_back" onClick={onBackToMain} />
-          )}
+          {showBack && <OMenubarBtn icon="arrow_back" onClick={onBackToMain} />}
 
           {dynamicMenu.map((item: any, index: number) => {
             if (item === 'separator') {

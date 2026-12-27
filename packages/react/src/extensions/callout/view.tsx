@@ -1,5 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
-import { NodeViewContent, NodeViewWrapper, type ReactNodeViewProps } from '@tiptap/react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+} from 'react'
+import {
+  NodeViewContent,
+  NodeViewWrapper,
+  type ReactNodeViewProps,
+} from '@tiptap/react'
 import { emojiGroups } from '@yiitap/util-emoji'
 import { OBtn } from '../../components/ui/OBtn'
 import { OPopover, type OPopoverHandle } from '../../components/ui/OPopover'
@@ -116,9 +126,7 @@ export function View(props: ReactNodeViewProps) {
             <div className="toolbar">
               <div>{tr('editor.emoji')}</div>
               <div>
-                <OBtn onClick={() => onRemoveIcon()}>
-                  {tr('label.remove')}
-                </OBtn>
+                <OBtn onClick={() => onRemoveIcon()}>{tr('label.remove')}</OBtn>
               </div>
             </div>
             <OEmojiSelect

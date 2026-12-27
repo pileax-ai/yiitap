@@ -22,11 +22,7 @@ export interface OAiMenuProps {
   onConfirm?: () => void
 }
 
-export function OAiMenu({
-  editor,
-  aiOptions,
-  onConfirm,
-}: OAiMenuProps) {
+export function OAiMenu({ editor, aiOptions, onConfirm }: OAiMenuProps) {
   const onStreamingChatCompletion = aiOptions?.onStreamingChatCompletion
   const { md } = useAi()
   const { locale, tr } = useI18n()

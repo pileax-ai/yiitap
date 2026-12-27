@@ -12,11 +12,7 @@ export interface OTableGroupProps extends HTMLAttributes<HTMLElement> {
   editor?: Editor
 }
 
-export function OTableGroup({
-  editor,
-  className,
-  ...rest
-}: OTableGroupProps) {
+export function OTableGroup({ editor, className, ...rest }: OTableGroupProps) {
   const { tr } = useI18n()
   const { run } = useTiptap()
   useEditorRefresh(editor)

@@ -16,10 +16,7 @@ export function OList({
   ...rest
 }: OListProps) {
   return (
-    <ul
-      className={cx('o-list', { clickable, hoverable }, className)}
-      {...rest}
-    >
+    <ul className={cx('o-list', { clickable, hoverable }, className)} {...rest}>
       {children}
     </ul>
   )

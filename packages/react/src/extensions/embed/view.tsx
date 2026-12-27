@@ -52,11 +52,7 @@ interface EmbedViewState {
 }
 
 function computeCanDrag(s: EmbedViewState) {
-  return (
-    s.dragEnabled &&
-    s.isMax &&
-    s.currentContainerHeight < s.currentHeight
-  )
+  return s.dragEnabled && s.isMax && s.currentContainerHeight < s.currentHeight
 }
 
 function computeMinPositionY(s: EmbedViewState) {
@@ -114,9 +110,7 @@ export function View(props: ReactNodeViewProps) {
     showPositionControls: false,
   })
 
-  const [state, setState] = useState<EmbedViewState>(() =>
-    createInitialState()
-  )
+  const [state, setState] = useState<EmbedViewState>(() => createInitialState())
   const sRef = useRef<EmbedViewState | null>(null)
   if (!sRef.current) {
     sRef.current = createInitialState()
@@ -158,9 +152,7 @@ export function View(props: ReactNodeViewProps) {
   function onPreview() {
     const nextImages = getEditorImages(editor)
     setImages(nextImages)
-    setCurrentImageIndex(
-      nextImages.findIndex((e) => e.pos === getPos()) || 0
-    )
+    setCurrentImageIndex(nextImages.findIndex((e) => e.pos === getPos()) || 0)
     setShowImageViewer(true)
   }
 
@@ -254,8 +246,7 @@ export function View(props: ReactNodeViewProps) {
         s.isMax = s.naturalWidth > s.maxWidth
         if (s.isMax) {
           s.currentWidth = s.maxWidth
-          s.currentHeight =
-            (s.maxWidth / s.naturalWidth) * s.naturalHeight
+          s.currentHeight = (s.maxWidth / s.naturalWidth) * s.naturalHeight
         } else {
           s.currentWidth = s.naturalWidth
           s.currentHeight = s.naturalHeight
@@ -403,11 +394,7 @@ export function View(props: ReactNodeViewProps) {
 
   function onContainerMouseDown(event: ReactMouseEvent<HTMLDivElement>) {
     const s = sRef.current as EmbedViewState
-    if (
-      !computeCanDrag(s) ||
-      !s.showPositionControls ||
-      s.isResizing
-    ) {
+    if (!computeCanDrag(s) || !s.showPositionControls || s.isResizing) {
       return
     }
 
@@ -439,10 +426,7 @@ export function View(props: ReactNodeViewProps) {
     const deltaY = event.clientY - s.dragStartY
     let newPosition = s.dragStartPositionY + deltaY
 
-    newPosition = Math.max(
-      computeMinPositionY(s),
-      Math.min(0, newPosition)
-    )
+    newPosition = Math.max(computeMinPositionY(s), Math.min(0, newPosition))
     s.imagePositionY = newPosition
     commit()
   }

@@ -43,8 +43,7 @@ export function DragNodeMenu({
     (e: BlockOption) => (e.filter?.indexOf('common') ?? -1) >= 0
   )
   let nodeActions = BlockMenus.filter(
-    (e: BlockOption) =>
-      (e.filter?.indexOf(nodeType as string) ?? -1) >= 0
+    (e: BlockOption) => (e.filter?.indexOf(nodeType as string) ?? -1) >= 0
   )
   const firstAction = nodeActions[0]
   if (firstAction) {
@@ -122,9 +121,7 @@ export function DragNodeMenu({
                           color={colorful ? item.color : ''}
                         />
                       }
-                      suffix={
-                        <OIcon name="navigate_next" className="o-tips" />
-                      }
+                      suffix={<OIcon name="navigate_next" className="o-tips" />}
                     >
                       {tr(item.label)}
                     </OListItem>

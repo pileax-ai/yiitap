@@ -15,8 +15,10 @@ export interface OInputHandle {
   focus: () => void
 }
 
-export interface OInputProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'onFocus' | 'onBlur' | 'prefix' | 'tabIndex'> {
+export interface OInputProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'onFocus' | 'onBlur' | 'prefix' | 'tabIndex'
+> {
   value?: string
   type?: string
   placeholder?: string
@@ -77,10 +79,7 @@ export const OInput = forwardRef<OInputHandle, OInputProps>(function OInput(
   }
 
   return (
-    <div
-      className={cx('o-input o-field', `type-${type}`, className)}
-      {...rest}
-    >
+    <div className={cx('o-input o-field', `type-${type}`, className)} {...rest}>
       <div className="o-input-native">
         <div className="o-input-native__prefix">{prefix}</div>
         <div className="o-input-native__main">

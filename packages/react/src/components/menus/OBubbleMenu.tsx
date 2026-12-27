@@ -1,7 +1,13 @@
 /**
  * @see https://tiptap.dev/docs/editor/extensions/functionality/bubblemennu
  */
-import { useCallback, useMemo, useRef, useState, type ComponentType } from 'react'
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentType,
+} from 'react'
 import { Editor, getMarkRange, isTextSelection } from '@tiptap/core'
 import { BubbleMenu } from '@tiptap/react/menus'
 import {
@@ -55,14 +61,15 @@ export function OBubbleMenu({
   const inlineMathActive = editor.isActive('inlineMath')
 
   const pluginState = InlinePlaceholderKey.getState(editor.state) as
-    | { active: InlinePlaceholderMeta | null }
-    | undefined
+    { active: InlinePlaceholderMeta | null } | undefined
   const isInlinePlaceholderActive = !!pluginState?.active
 
   const isLinkSelected = isLinkSelection(editor.state.tr.selection)
 
   const showBack =
-    !backToMain && !editor?.isActive('image') && (isLinkSelected || inlineMathActive)
+    !backToMain &&
+    !editor?.isActive('image') &&
+    (isLinkSelected || inlineMathActive)
 
   const showInlineMath = isInlinePlaceholderActive || inlineMathActive
 
@@ -124,8 +131,7 @@ export function OBubbleMenu({
       !doc.textBetween(from, to).length && isTextSelection(state.selection)
 
     const placeholderState = InlinePlaceholderKey.getState(editor.state) as
-      | { active: InlinePlaceholderMeta | null }
-      | undefined
+      { active: InlinePlaceholderMeta | null } | undefined
     if (placeholderState?.active) return true
     if (editor.isActive('inlineMath')) return true
     if (!view.hasFocus() || empty || aiConfirmed) {

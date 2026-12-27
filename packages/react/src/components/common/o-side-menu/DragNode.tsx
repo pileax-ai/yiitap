@@ -29,15 +29,8 @@ export interface DragNodeProps {
 }
 
 export function DragNode(props: DragNodeProps) {
-  const {
-    editor,
-    node,
-    getPos,
-    className,
-    onDragstart,
-    onDragend,
-    ...rest
-  } = props
+  const { editor, node, getPos, className, onDragstart, onDragend, ...rest } =
+    props
   const { inferNodeType } = useTiptap()
   const popoverRef = useRef<OPopoverHandle>(null)
   const [selected, setSelected] = useState(false)

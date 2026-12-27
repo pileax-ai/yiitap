@@ -60,9 +60,7 @@ export function OLinkEditBtn({ editor, className }: OLinkEditBtnProps) {
         onShow()
         setShowPopover(show)
       }}
-      trigger={
-        <OCommandBtn icon="edit" tooltip={tr('link.edit')} />
-      }
+      trigger={<OCommandBtn icon="edit" tooltip={tr('link.edit')} />}
     >
       {showPopover && (
         <OMetaInput

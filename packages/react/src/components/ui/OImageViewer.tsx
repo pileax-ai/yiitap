@@ -196,7 +196,6 @@ export function OImageViewer({
   useEffect(() => {
     setCurrentIndex(current)
     resetZoom()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current])
 
   // onMounted: set initial index and listen for keydown

@@ -136,7 +136,9 @@ it('mounts a rich document with most extensions', async () => {
     expect(container.querySelector('.o-code-block-view, pre')).toBeTruthy()
     expect(container.querySelector('.o-blockquote-view')).toBeTruthy()
     expect(container.querySelector('.o-ai-block-view')).toBeTruthy()
-    expect(container.querySelector('[data-type="column-container"]')).toBeTruthy()
+    expect(
+      container.querySelector('[data-type="column-container"]')
+    ).toBeTruthy()
     expect(
       container.querySelector(
         '.toggle-block-content, [data-type="toggle-head"]'

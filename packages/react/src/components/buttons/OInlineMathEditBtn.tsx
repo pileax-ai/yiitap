@@ -75,9 +75,7 @@ export function OInlineMathEditBtn({
         onShow()
         setShowPopover(show)
       }}
-      trigger={
-        <OCommandBtn icon="edit" tooltip={tr('label.edit')} />
-      }
+      trigger={<OCommandBtn icon="edit" tooltip={tr('label.edit')} />}
     >
       {showPopover && (
         <OMetaInput

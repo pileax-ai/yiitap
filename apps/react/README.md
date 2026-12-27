@@ -38,7 +38,3 @@ package (`packages/react/dist` + `dist/react.css`), so run
 - Demo content lives in `src/data` and was copied from `apps/vue/src/data`.
 - Demo settings (locale, content source, AI option, collaboration token) are
   persisted in `localStorage` (`yiitap.*` keys) and `?source=` URL param.
-- The editor is remounted when toggling *Editable* (content is preserved via
-  the latest JSON snapshot). This works around an upstream `@yiitap/react`
-  issue where the callout popover (`disable={!isEditable}`) unmounts a DOM
-  node that tippy.js has reparented into its popper.

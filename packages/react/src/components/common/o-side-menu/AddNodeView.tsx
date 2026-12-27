@@ -64,15 +64,11 @@ export function AddNodeView(props: AddNodeViewProps) {
   const options = addMenuOptions || DefaultBlockMenuOptions
   const basicBlocks = [...BasicBlocks, ...AdvancedStyleBlocks].filter(
     (item) =>
-      editor &&
-      isExtensionInstalled(editor, item.value) &&
-      options[item.value]
+      editor && isExtensionInstalled(editor, item.value) && options[item.value]
   )
   const commonBlocks = CommonBlocks.filter(
     (item) =>
-      editor &&
-      isExtensionInstalled(editor, item.value) &&
-      options[item.value]
+      editor && isExtensionInstalled(editor, item.value) && options[item.value]
   )
 
   function getPosValue() {
@@ -80,9 +76,7 @@ export function AddNodeView(props: AddNodeViewProps) {
   }
 
   const isEmpty = node?.content?.size === 0
-  const newPos = isEmpty
-    ? getPosValue()
-    : getPosValue() + (node?.nodeSize ?? 0)
+  const newPos = isEmpty ? getPosValue() : getPosValue() + (node?.nodeSize ?? 0)
 
   function onClick(item: Indexable) {
     console.log('click', item)

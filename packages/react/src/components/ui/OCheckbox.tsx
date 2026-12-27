@@ -2,8 +2,10 @@ import type { HTMLAttributes } from 'react'
 import { cx } from '../../utils'
 import './OCheckbox.scss'
 
-export interface OCheckboxProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface OCheckboxProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'onChange'
+> {
   value?: boolean
   label?: string
   onChange?: (value: boolean) => void

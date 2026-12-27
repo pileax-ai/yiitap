@@ -61,11 +61,7 @@ export function OMetaInput({
   }, [])
 
   return (
-    <section
-      className={cx('o-meta-input', className)}
-      style={style}
-      {...rest}
-    >
+    <section className={cx('o-meta-input', className)} style={style} {...rest}>
       <section className="header">
         <div className="title">{title}</div>
         <div>{headerRight}</div>

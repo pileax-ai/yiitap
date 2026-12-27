@@ -138,8 +138,6 @@ export default function Demo() {
 
   const yiiEditorRef = useRef<YiiEditorHandle | null>(null)
   const tocRef = useRef<DocTocHandle | null>(null)
-  // Keeps the latest document across the readonly remount (see onToggleEditable)
-  const contentOverrideRef = useRef<any>(null)
 
   const [editor, setEditor] = useState<Editor | null>(null)
   const [locale, setLocale] = useState(
@@ -246,14 +244,7 @@ export default function Demo() {
     return list
   }, [aiOptions, collabReady, ydoc, hpProvider])
 
-  // NOTE: toggling `editable` remounts the editor on purpose.
-  // The readonly state disables the callout popover (`disable={!isEditable}`)
-  // in @yiitap/react, which unmounts a DOM node that tippy.js has reparented
-  // into its popper (React then throws NotFoundError on removeChild).
-  // Remounting the whole editor avoids unmounting that popover in place.
-  const editorKey = `${collaboration ? 'collaboration' : 'normal'}-${
-    editable ? 'editable' : 'readonly'
-  }`
+  const editorKey = collaboration ? 'collaboration' : 'normal'
 
   const content = useMemo(() => {
     return getData(source, locale as 'en')
@@ -281,7 +272,6 @@ export default function Demo() {
   useEffect(() => {
     if (prevLocaleRef.current === locale) return
     prevLocaleRef.current = locale
-    contentOverrideRef.current = null
     const editor = yiiEditorRef.current?.editor
     if (!collaboration && editor && !editor.isDestroyed) {
       editor.commands.setContent(getData(source, locale as 'en'), {
@@ -299,7 +289,6 @@ export default function Demo() {
     prevSourceRef.current = source
     writeStorage('yiitap.source', source)
 
-    contentOverrideRef.current = null
     const editor = yiiEditorRef.current?.editor
     if (!editor || editor.isDestroyed) return
 
@@ -438,14 +427,6 @@ export default function Demo() {
     console.log('heading click', heading)
   }
 
-  function onToggleEditable(value: boolean) {
-    const editor = yiiEditorRef.current?.editor
-    if (editor && !editor.isDestroyed) {
-      contentOverrideRef.current = editor.getJSON()
-    }
-    setEditable(value)
-  }
-
   function updateAiOption(patch: Partial<AiOption>) {
     setAiOption((prev) => ({ ...prev, ...patch }))
   }
@@ -496,7 +477,7 @@ export default function Demo() {
                 checked={editable}
                 checkedLabel="Editable"
                 uncheckedLabel="Readonly"
-                onChange={onToggleEditable}
+                onChange={setEditable}
               />
             </div>
             <div className="form-item">
@@ -628,20 +609,31 @@ export default function Demo() {
         <header>
           <section className="info">
             <div className="logo">
-              <a href="https://yiitap.pileax.ai" target="_blank" rel="noreferrer">
+              <a
+                href="https://yiitap.pileax.ai"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <img src="/logo.png" alt="Logo" />
               </a>
             </div>
             <div className="title">Yiitap</div>
             <div className="version">
-              <VersionBadge package="@yiitap/react" version={reactPkg.version} />
+              <VersionBadge
+                package="@yiitap/react"
+                version={reactPkg.version}
+              />
             </div>
           </section>
           <section className="actions">
             <button type="button" className="icon-button" onClick={onGithub}>
               <OIcon name="github" />
             </button>
-            <button type="button" className="icon-button" onClick={onToggleDrawer}>
+            <button
+              type="button"
+              className="icon-button"
+              onClick={onToggleDrawer}
+            >
               <OIcon name="settings" />
             </button>
           </section>
@@ -658,7 +650,7 @@ export default function Demo() {
               key={editorKey}
               ref={yiiEditorRef}
               className="layout-content"
-              content={collabReady ? '' : contentOverrideRef.current ?? content}
+              content={collabReady ? '' : content}
               locale={locale}
               darkMode={darkMode}
               editable={editable}

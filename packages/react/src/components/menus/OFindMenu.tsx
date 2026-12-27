@@ -43,8 +43,9 @@ export function OFindMenu({ editor, offset = [0, 0] }: OFindMenuProps) {
   const [caseSensitive, setCaseSensitive] = useState(false)
   const [wholeWord, setWholeWord] = useState(false)
   const [useRegex, setUseRegex] = useState(false)
-  const [findAndReplace, setFindAndReplace] =
-    useState<FindAndReplaceStorage>(createFindAndReplaceState())
+  const [findAndReplace, setFindAndReplace] = useState<FindAndReplaceStorage>(
+    createFindAndReplaceState()
+  )
 
   const resultCount =
     findAndReplace.results.length === 0

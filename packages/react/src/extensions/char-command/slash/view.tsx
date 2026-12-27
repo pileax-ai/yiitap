@@ -150,9 +150,7 @@ export const View = forwardRef<SlashViewHandle, SlashViewProps>(
                         })}
                         onClick={() => onClick(item)}
                         prefix={<OIcon name={item.icon} color={item.color} />}
-                        suffix={
-                          <span className="o-tips">{item.tips}</span>
-                        }
+                        suffix={<span className="o-tips">{item.tips}</span>}
                       >
                         {tr(item.label)}
                       </OListItem>

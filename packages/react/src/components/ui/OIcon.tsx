@@ -2,8 +2,10 @@ import type { HTMLAttributes } from 'react'
 import { cx } from '../../utils'
 import './OIcon.scss'
 
-export interface OIconProps
-  extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
+export interface OIconProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  'color'
+> {
   /**
    * Icon name
    */

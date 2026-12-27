@@ -66,11 +66,7 @@ export function OMediaForm({
         )}
         {currentTab === 'link' && (
           <div className="tab-panel">
-            <Link
-              val={val}
-              type={type}
-              onInput={(url) => onInput(url)}
-            />
+            <Link val={val} type={type} onInput={(url) => onInput(url)} />
           </div>
         )}
       </section>

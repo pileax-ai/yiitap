@@ -13,11 +13,7 @@ export function ODivider({
 }: ODividerProps) {
   return (
     <div
-      className={cx(
-        'o-divider',
-        { 'o-divider-vertical': vertical },
-        className
-      )}
+      className={cx('o-divider', { 'o-divider-vertical': vertical }, className)}
       {...rest}
     />
   )
